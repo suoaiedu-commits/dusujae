@@ -184,8 +184,8 @@ body::before{
 /* ── Choice buttons ───────────────────────── */
 .choices{
   display:grid;
-  grid-template-columns:1fr 1fr 1.32fr;
-  gap:8px;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
   margin-top:20px;
 }
 .choice{
@@ -195,9 +195,9 @@ body::before{
   border-radius:2px;
   color:var(--ink);
   font-family:var(--serif);
-  font-size:15.5px;font-weight:500;
+  font-size:17px;font-weight:500;
   line-height:1.15;
-  padding:13px 4px 12px;
+  padding:15px 6px 14px;
   cursor:pointer;
   display:inline-flex;align-items:baseline;justify-content:center;gap:5px;
   transition:background .16s ease,border-color .16s ease,color .16s ease;
@@ -208,11 +208,10 @@ body::before{
 .choice:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .choice .sub{
   font-family:var(--sans);
-  font-size:11px;font-weight:400;
+  font-size:12.5px;font-weight:400;
   color:var(--ink-62);
   letter-spacing:-.02em;
 }
-.choice--long{font-size:14.5px;letter-spacing:-.03em}
 .choice[aria-checked="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .choice[aria-checked="true"] .sub{color:rgba(247,243,234,.78)}
 
@@ -255,14 +254,7 @@ body::before{
 .optional .q{padding:24px 0}
 .optional .q + .q{border-top:1px solid var(--line)}
 .optional .q-sentence{font-size:clamp(17px,4.8vw,19.5px)}
-.optional-foot{
-  margin:0;
-  padding:0 0 18px;
-  font-family:var(--sans);
-  font-size:11px;
-  letter-spacing:.02em;
-  color:var(--ink-40);
-}
+.optional .q:last-child{padding-bottom:24px}
 
 /* ── Text fields (review) ─────────────────── */
 .field{margin-top:18px}
@@ -408,8 +400,7 @@ textarea.field-line{
 
   var CHOICES = [
     { value: 'O', main: 'O', sub: '(맞다)' },
-    { value: 'X', main: 'X', sub: '(아니다)' },
-    { value: '모르겠다', main: '잘 모르겠다', sub: '' }
+    { value: 'X', main: 'X', sub: '(아니다)' }
   ];
 
   var FORMS = {
@@ -417,17 +408,17 @@ textarea.field-line{
       kind: 'trait',
       title: '두수재 · 시간 확인',
       eyebrow: '두수재 시간 확인 · 003',
-      heading: '세 문장만\n눌러 주세요',
-      lead: '본인 이야기에 가까우면 O, 아니면 X. 애매하면 \'잘 모르겠다\'를 누르시면 됩니다. 답장은 따로 쓰지 않으셔도 됩니다.',
-      folio: '필수 3문항 · 선택 2문항',
+      heading: '다섯 문장만\n눌러 주세요',
+      lead: '본인 이야기에 가까우면 O, 아니면 X를 눌러 주세요. 답장은 따로 쓰지 않으셔도 됩니다.',
+      folio: '필수 5문항 · O / X',
       action: 'https://docs.google.com/forms/d/e/1FAIpQLSeI2fi6mSaX3b9pNqQY4MXPHZ5SHSTzjgTxvYfyMSMyuVCA9A/formResponse',
       fbzx: '-6968327303835885021',
       questions: [
         { id: 'q1', cat: '돈', text: '불리기보다 모아서 지키는 편이다.', entry: '1466326727', required: true },
         { id: 'q2', cat: '일', text: '꾸준히 하기보다 새 방식을 자주 찾는다.', entry: '523403682', required: true },
         { id: 'q3', cat: '모임', text: '바깥 모임보다 집이 훨씬 편하다.', entry: '1133001887', required: true },
-        { id: 'q4', cat: '성격', text: '낯선 자리에서도 먼저 말을 거는 편이다.', entry: '248454173', required: false },
-        { id: 'q5', cat: '건강', text: '잠귀가 밝고 생각이 많아 쉽게 못 잔다.', entry: '734430474', required: false }
+        { id: 'q4', cat: '성격', text: '낯선 자리에서도 먼저 말을 거는 편이다.', entry: '248454173', required: true },
+        { id: 'q5', cat: '건강', text: '잠귀가 밝고 생각이 많아 쉽게 못 잔다.', entry: '734430474', required: true }
       ],
       thanks: {
         eyebrow: '확인 완료',
@@ -439,17 +430,17 @@ textarea.field-line{
       kind: 'trait',
       title: '두수재 · 시간 확인',
       eyebrow: '두수재 시간 확인 · 006',
-      heading: '세 문장만\n눌러 주세요',
-      lead: '본인 이야기에 가까우면 O, 아니면 X. 애매하면 \'잘 모르겠다\'를 누르시면 됩니다. 답장은 따로 쓰지 않으셔도 됩니다.',
-      folio: '필수 3문항 · 선택 2문항',
+      heading: '다섯 문장만\n눌러 주세요',
+      lead: '본인 이야기에 가까우면 O, 아니면 X를 눌러 주세요. 답장은 따로 쓰지 않으셔도 됩니다.',
+      folio: '필수 5문항 · O / X',
       action: 'https://docs.google.com/forms/d/e/1FAIpQLSdCdjDnzA4n7LoLU-0Pkvt_dlW4FvVoqdRW2Y2B-hWCN55gTA/formResponse',
       fbzx: '1902313469394398677',
       questions: [
         { id: 'q1', cat: '휴식', text: '쉬는 날엔 집에서 푹 쉬는 편이다.', entry: '60307970', required: true },
         { id: 'q2', cat: '말수', text: '처음 보는 자리에선 말을 아끼는 편이다.', entry: '2009114397', required: true },
         { id: 'q3', cat: '부모', text: '부모님이 걱정이 많아 자주 챙기셨다.', entry: '652338703', required: true },
-        { id: 'q4', cat: '학창시절', text: '조용히 혼자 공부·취미에 파고들었다.', entry: '109800935', required: false },
-        { id: 'q5', cat: '대인', text: '친한 소수랑만 깊게 만나는 편이다.', entry: '231361244', required: false }
+        { id: 'q4', cat: '학창시절', text: '조용히 혼자 공부·취미에 파고들었다.', entry: '109800935', required: true },
+        { id: 'q5', cat: '대인', text: '친한 소수랑만 깊게 만나는 편이다.', entry: '231361244', required: true }
       ],
       thanks: {
         eyebrow: '확인 완료',
@@ -461,17 +452,17 @@ textarea.field-line{
       kind: 'trait',
       title: '두수재 · 시간 확인',
       eyebrow: '두수재 시간 확인 · 011',
-      heading: '세 문장만\n눌러 주세요',
-      lead: '본인 이야기에 가까우면 O, 아니면 X. 애매하면 \'잘 모르겠다\'를 누르시면 됩니다. 답장은 따로 쓰지 않으셔도 됩니다.',
-      folio: '필수 3문항 · 선택 2문항',
+      heading: '다섯 문장만\n눌러 주세요',
+      lead: '본인 이야기에 가까우면 O, 아니면 X를 눌러 주세요. 답장은 따로 쓰지 않으셔도 됩니다.',
+      folio: '필수 5문항 · O / X',
       action: 'https://docs.google.com/forms/d/e/1FAIpQLSdalMP3lWINBESs14j3qFi9E1TJt-uKmTIG8UuhJ44IOysGGw/formResponse',
       fbzx: '1714326178548575629',
       questions: [
         { id: 'q1', cat: '부부', text: '붙어 있기보다 각자 시간을 중시한다.', entry: '507546883', required: true },
         { id: 'q2', cat: '자녀', text: '자녀가 자기 주장이 뚜렷하고 따지는 편이다.', entry: '1135316530', required: true },
         { id: 'q3', cat: '집', text: '한 집보다 이사를 자주 다닌 편이다.', entry: '1065671735', required: true },
-        { id: 'q4', cat: '성격', text: '겉으론 유해도 속마음은 쉽게 안 꺾는다.', entry: '1826357592', required: false },
-        { id: 'q5', cat: '일', text: '남 밑보다 내 방식대로 일할 때 편하다.', entry: '1283668825', required: false }
+        { id: 'q4', cat: '성격', text: '겉으론 유해도 속마음은 쉽게 안 꺾는다.', entry: '1826357592', required: true },
+        { id: 'q5', cat: '일', text: '남 밑보다 내 방식대로 일할 때 편하다.', entry: '1283668825', required: true }
       ],
       thanks: {
         eyebrow: '확인 완료',
@@ -535,7 +526,7 @@ textarea.field-line{
 
   function choiceButtonsHtml() {
     return CHOICES.map(function (c) {
-      return '<button type="button" class="choice' + (c.sub ? '' : ' choice--long') + '" role="radio" aria-checked="false" data-value="' + esc(c.value) + '">' +
+      return '<button type="button" class="choice" role="radio" aria-checked="false" data-value="' + esc(c.value) + '">' +
         '<span class="choice-main">' + esc(c.main) + '</span>' +
         (c.sub ? '<span class="sub">' + esc(c.sub) + '</span>' : '') +
         '</button>';
@@ -605,8 +596,8 @@ textarea.field-line{
   /* ── Trait forms (003 / 006 / 011) ─────── */
   function renderTrait(c) {
     document.title = c.title;
-    var required = c.questions.filter(function (q) { return q.required; });
-    var optional = c.questions.filter(function (q) { return !q.required; });
+    var required = c.questions.slice(0, 3);
+    var optional = c.questions.slice(3);
     var qmap = {};
     c.questions.forEach(function (q) { qmap[q.id] = q; });
 
@@ -629,11 +620,10 @@ textarea.field-line{
         '<div class="q-list">' +
           required.map(function (q, i) { return qBlock(q, i + 1); }).join('') +
         '</div>' +
-        '<div class="optional" role="group" aria-label="선택 문항">' +
-          '<p class="optional-head">선택 문항</p>' +
-          '<p class="optional-note">위 1~3번 중 \'잘 모르겠다\'가 있을 때만 눌러 주세요.</p>' +
+        '<div class="optional" role="group" aria-label="추가 확인 문항">' +
+          '<p class="optional-head">추가 확인 문항</p>' +
+          '<p class="optional-note">추가 확인 문항입니다. 아래 두 문항도 O 또는 X를 눌러 주세요.</p>' +
           optional.map(function (q, i) { return qBlock(q, required.length + i + 1); }).join('') +
-          '<p class="optional-foot">선택 문항은 다시 누르면 고른 답이 풀립니다.</p>' +
         '</div>' +
         '<div class="submit-zone">' +
           '<p class="form-error" id="formError" role="alert"></p>' +
