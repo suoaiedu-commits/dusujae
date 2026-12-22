@@ -470,6 +470,28 @@ textarea.field-line{
         lead: '답을 잘 받았습니다.\n확인해서 다음 순서로 이어 가겠습니다.'
       }
     },
+    '012': {
+      kind: 'trait',
+      title: '두수재 · 시간 확인',
+      eyebrow: '두수재 시간 확인 · 012',
+      heading: '다섯 문장만\n눌러 주세요',
+      lead: '본인 이야기에 가까우면 O, 아니면 X를 눌러 주세요. 답장은 따로 쓰지 않으셔도 됩니다.',
+      folio: '필수 5문항 · O / X',
+      action: 'https://docs.google.com/forms/d/e/1FAIpQLSfEwG7o9Jeme2un0B_1SDICMvlS3gqe2VNnYqiiPtOAQkp_kQ/formResponse',
+      fbzx: '7176255105097042074',
+      questions: [
+        { id: 'q1', cat: '돈', text: '어느새 모여 있는 편이다.', entry: '793619957', required: true },
+        { id: 'q2', cat: '일', text: '돈보다 평판이 앞선다.', entry: '887478449', required: true },
+        { id: 'q3', cat: '대인', text: '사람 만나 어울리는 자리가 맞다.', entry: '1543569270', required: true },
+        { id: 'q4', cat: '휴식', text: '편하게 즐기는 쪽이 좋다.', entry: '927214806', required: true },
+        { id: 'q5', cat: '성격', text: '마음이 예민하고 감정 기복이 크다.', entry: '807325658', required: true }
+      ],
+      thanks: {
+        eyebrow: '확인 완료',
+        heading: '고맙습니다.',
+        lead: '답을 잘 받았습니다.\n확인해서 다음 순서로 이어 가겠습니다.'
+      }
+    },
     'review': {
       kind: 'review',
       title: '두수재 · 리포트 확인',
@@ -593,7 +615,7 @@ textarea.field-line{
       '</section>';
   }
 
-  /* ── Trait forms (003 / 006 / 011) ─────── */
+  /* ── Trait forms (003 / 006 / 011 / 012) ─────── */
   function renderTrait(c) {
     document.title = c.title;
     var required = c.questions.slice(0, 3);
