@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F7F3EA">
+<meta name="color-scheme" content="light">
+<title>두수재 · 결과지</title>
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F3EA;
+  --ink:#14233C;
+  --ink-80:rgba(20,35,60,.82);
+  --ink-62:rgba(20,35,60,.62);
+  --ink-40:rgba(20,35,60,.40);
+  --line:rgba(20,35,60,.18);
+  --line-2:rgba(20,35,60,.42);
+  --seal:#B5342A;
+  --serif:'Noto Serif KR','Nanum Myeongjo','Apple SD Gothic Neo',serif;
+  --sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:16px;
+  line-height:1.65;
+  letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27160%27%20height%3D%27160%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.85%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200.08%20%200%200%200%200%200.14%20%200%200%200%200%200.24%20%200%200%200%200.06%200%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27%2F%3E%3C%2Fsvg%3E");
+  background-size:160px 160px;
+  opacity:.55;
+}
+body.lb-open{overflow:hidden}
+.page{
+  position:relative;
+  z-index:1;
+  max-width:620px;
+  margin:0 auto;
+  padding:0 22px 40px;
+}
+@media (min-width:720px){
+  .page{
+    max-width:664px;
+    padding:0 58px 52px;
+    border-left:1px solid var(--line);
+    border-right:1px solid var(--line);
+  }
+}
+
+/* ── Masthead ─────────────────────────────── */
+.masthead{padding-top:36px;text-align:center}
+.seal-frame{
+  width:98px;height:98px;
+  margin:0 auto;
+  border-radius:50%;
+  overflow:hidden;
+  mix-blend-mode:multiply;
+  line-height:0;
+}
+.seal-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.brand{
+  margin-top:13px;
+  font-size:16px;font-weight:600;
+  letter-spacing:.34em;text-indent:.34em;
+}
+.brand .hanja{
+  font-size:13px;font-weight:500;
+  letter-spacing:.28em;text-indent:0;
+  color:var(--ink-62);
+}
+.rule-double{
+  height:5px;
+  margin-top:22px;
+  border-top:1px solid var(--line-2);
+  border-bottom:1px solid var(--line);
+}
+
+/* ── Hero ─────────────────────────────────── */
+.hero{padding-top:40px;text-align:center}
+.eyebrow{
+  margin:0;
+  font-family:var(--sans);
+  font-size:11.5px;font-weight:500;
+  letter-spacing:.24em;
+  color:var(--ink-62);
+}
+.hero h1{
+  margin:16px 0 0;
+  font-size:clamp(27px,7.4vw,33px);
+  font-weight:600;
+  line-height:1.4;
+  letter-spacing:-.02em;
+  word-break:keep-all;
+}
+.lead{
+  margin:20px 0 0;
+  font-size:16px;
+  line-height:1.75;
+  color:var(--ink-80);
+  letter-spacing:-.01em;
+  word-break:keep-all;
+}
+
+/* ── Lock ─────────────────────────────────── */
+.lock{margin-top:34px;text-align:center}
+.lock-label{
+  display:block;
+  font-family:var(--sans);
+  font-size:11.5px;font-weight:500;
+  letter-spacing:.2em;
+  color:var(--ink-62);
+}
+.code-input{
+  -webkit-appearance:none;appearance:none;
+  display:block;
+  width:min(250px,80%);
+  margin:10px auto 0;
+  padding:6px 0 10px 0.42em;
+  background:transparent;
+  border:0;
+  border-bottom:1.5px solid var(--line-2);
+  border-radius:0;
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:42px;
+  font-weight:600;
+  letter-spacing:.42em;
+  text-align:center;
+  line-height:1.25;
+  outline:none;
+  caret-color:var(--seal);
+  font-variant-numeric:tabular-nums;
+}
+.code-input::placeholder{color:var(--ink-40);letter-spacing:.34em;font-weight:400}
+.code-input:focus{border-bottom-color:var(--ink);box-shadow:0 1.5px 0 0 var(--ink)}
+.lock-err{
+  min-height:20px;
+  margin:14px 0 0;
+  font-family:var(--sans);
+  font-size:12.5px;
+  line-height:1.6;
+  color:var(--seal);
+  letter-spacing:-.01em;
+}
+.lock-err:empty{visibility:hidden}
+.lock.is-shake{animation:shake .32s ease}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-6px)}
+  40%{transform:translateX(5px)}
+  60%{transform:translateX(-4px)}
+  80%{transform:translateX(2px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .lock.is-shake{animation:none}
+}
+.btn-submit{
+  width:100%;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-top:8px;
+  background:var(--ink);
+  color:var(--paper);
+  border:1px solid var(--ink);
+  border-radius:2px;
+  padding:17px 20px 16px;
+  font-family:var(--serif);
+  font-size:17px;font-weight:500;
+  letter-spacing:.06em;
+  line-height:1.3;
+  cursor:pointer;
+  transition:opacity .16s ease;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.btn-submit .arrow{font-family:var(--sans);font-size:16px;letter-spacing:0;transform:translateY(-.5px)}
+.btn-submit:hover{opacity:.9}
+.btn-submit:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btn-submit[disabled]{opacity:.55;cursor:default}
+.lock-foot{
+  margin:26px 0 0;
+  font-family:var(--sans);
+  font-size:11.5px;
+  letter-spacing:.02em;
+  color:var(--ink-40);
+  text-align:center;
+  line-height:1.7;
+  word-break:keep-all;
+}
+
+/* ── Report pages ─────────────────────────── */
+.rep-hero{padding-top:34px}
+.rep-hero h1{word-spacing:.08em}
+.pages{
+  list-style:none;
+  margin:26px 0 0;
+  padding:0;
+  display:grid;
+  gap:22px;
+}
+.sheet{margin:0}
+.sheet-btn{
+  -webkit-appearance:none;appearance:none;
+  display:block;
+  width:100%;
+  padding:0;
+  margin:0;
+  background:#FFFDF8;
+  border:1px solid var(--line);
+  border-radius:2px;
+  box-shadow:0 8px 22px rgba(20,35,60,.07);
+  cursor:zoom-in;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+  position:relative;
+  overflow:hidden;
+  line-height:0;
+}
+.sheet-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.sheet-btn img{display:block;width:100%;height:auto}
+
+/* ── Feedback ─────────────────────────────── */
+.feedback{
+  margin-top:42px;
+  padding-top:30px;
+  border-top:1px solid var(--line-2);
+  text-align:center;
+}
+.fb-title{
+  margin:14px 0 0;
+  font-size:clamp(22px,6vw,26px);
+  font-weight:600;
+  line-height:1.45;
+  letter-spacing:-.02em;
+  word-break:keep-all;
+}
+.ox{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:24px;
+}
+.ox[hidden]{display:none}
+.ox-btn{
+  -webkit-appearance:none;appearance:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:transparent;
+  border:1px solid var(--line-2);
+  border-radius:2px;
+  color:var(--ink);
+  padding:15px 4px 13px;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+  transition:background .16s ease,border-color .16s ease,color .16s ease;
+  min-height:74px;
+}
+.ox-btn:hover{border-color:var(--ink)}
+.ox-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ox-btn .ox-mark{
+  font-family:var(--serif);
+  font-size:24px;
+  font-weight:600;
+  line-height:1.1;
+}
+.ox-btn .ox-sub{
+  font-family:var(--sans);
+  font-size:12px;
+  letter-spacing:.04em;
+  color:var(--ink-62);
+}
+.ox-btn.is-on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.ox-btn.is-on .ox-sub{color:rgba(247,243,234,.78)}
+.ox-btn[disabled]{cursor:default}
+.ox-err{
+  min-height:18px;
+  margin:12px 0 0;
+  font-family:var(--sans);
+  font-size:12.5px;
+  color:var(--seal);
+}
+.ox-err:empty{visibility:hidden}
+.ox-done{margin-top:18px}
+.ox-done[hidden]{display:none}
+.ox-done-title{
+  margin:0;
+  font-size:20px;
+  font-weight:600;
+  letter-spacing:-.01em;
+}
+.ox-done-lead{
+  margin:10px 0 0;
+  font-size:14.5px;
+  line-height:1.7;
+  color:var(--ink-80);
+  word-break:keep-all;
+}
+.ox-link{
+  display:inline-block;
+  margin-top:14px;
+  font-family:var(--serif);
+  font-size:15px;
+  font-weight:500;
+  color:var(--ink);
+  text-decoration:none;
+  border-bottom:1px solid var(--line-2);
+  padding-bottom:3px;
+}
+.ox-link .arrow{font-family:var(--sans);font-size:13px}
+.ox-foot{
+  margin:22px 0 0;
+  font-family:var(--sans);
+  font-size:11px;
+  letter-spacing:.02em;
+  color:var(--ink-40);
+  line-height:1.7;
+}
+.ox-foot a{color:var(--ink-62);text-decoration:none;border-bottom:1px solid var(--line)}
+
+/* ── Lightbox ─────────────────────────────── */
+.lightbox{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  display:flex;
+  flex-direction:column;
+  background:#0D1524;
+  color:#F7F3EA;
+}
+.lightbox[hidden]{display:none}
+.lb-bar{
+  flex:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;
+  font-family:var(--sans);
+}
+.lb-count{font-size:13px;letter-spacing:.14em;opacity:.86;font-variant-numeric:tabular-nums}
+.lb-actions{display:flex;gap:8px}
+.lb-btn{
+  -webkit-appearance:none;appearance:none;
+  background:transparent;
+  border:1px solid rgba(247,243,234,.42);
+  color:#F7F3EA;
+  border-radius:2px;
+  padding:0 12px;
+  min-height:38px;
+  font-family:var(--sans);
+  font-size:13px;
+  letter-spacing:.04em;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.lb-btn:active{background:rgba(247,243,234,.16)}
+.lb-btn:focus-visible{outline:2px solid #F7F3EA;outline-offset:2px}
+.lb-stage{
+  flex:1;
+  min-height:0;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-y;
+}
+.lb-stage.is-zoom{
+  overflow:auto;
+  touch-action:auto;
+  justify-content:flex-start;
+  align-items:flex-start;
+}
+.lb-stage img{
+  display:block;
+  flex:none;
+  width:100%;
+  max-width:none;
+  height:auto;
+  user-select:none;
+  -webkit-user-drag:none;
+  -webkit-user-select:none;
+  background:#FFFDF8;
+}
+.lb-foot{
+  flex:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:6px 18px calc(12px + env(safe-area-inset-bottom,0px));
+}
+.lb-nav2{
+  -webkit-appearance:none;appearance:none;
+  width:56px;height:44px;
+  background:transparent;
+  border:1px solid rgba(247,243,234,.34);
+  border-radius:2px;
+  color:#F7F3EA;
+  font-family:var(--sans);
+  font-size:24px;
+  line-height:1;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.lb-nav2:disabled{opacity:.22;cursor:default}
+.lb-dots{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+}
+.lb-dot{
+  -webkit-appearance:none;appearance:none;
+  width:9px;height:9px;
+  padding:0;
+  border-radius:50%;
+  border:1px solid rgba(247,243,234,.6);
+  background:transparent;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.lb-dot.is-on{background:#F7F3EA}
+
+/* ── Colophon ─────────────────────────────── */
+.colophon{
+  margin-top:46px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:12px;
+  font-family:var(--sans);
+  font-size:10.5px;
+  letter-spacing:.1em;
+  color:var(--ink-40);
+}
+.noscript-note{
+  margin:24px 0 0;
+  font-family:var(--sans);
+  font-size:13px;
+  color:var(--ink-62);
+}
+.sr-only{
+  position:absolute;width:1px;height:1px;
+  padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div class="seal-frame">
+      <picture>
+        <source srcset="../assets/seal.webp" type="image/webp">
+        <img src="../assets/seal.png" width="98" height="98" alt="두수재 인장">
+      </picture>
+    </div>
+    <div class="brand">두수재 <span class="hanja">斗數齋</span></div>
+  </header>
+  <div class="rule-double" aria-hidden="true"></div>
+
+  <main id="app" aria-live="polite">
+    <noscript><p class="noscript-note">이 화면을 보시려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+  </main>
+
+  <footer class="colophon">
+    <span>두수재 斗數齋</span>
+    <span>자미두수(紫微斗數) 실측 검증</span>
+  </footer>
+</div>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="결과지 크게 보기">
+  <div class="lb-bar">
+    <span class="lb-count" id="lbCount">1 / 1</span>
+    <span class="lb-actions">
+      <button type="button" class="lb-btn" id="lbZoom" aria-pressed="false">확대</button>
+      <button type="button" class="lb-btn" id="lbClose" aria-label="닫기">닫기 ✕</button>
+    </span>
+  </div>
+  <div class="lb-stage" id="lbStage">
+    <img id="lbImg" alt="">
+  </div>
+  <div class="lb-foot">
+    <button type="button" class="lb-nav2" id="lbPrev" aria-label="이전 쪽">‹</button>
+    <div class="lb-dots" id="lbDots"></div>
+    <button type="button" class="lb-nav2" id="lbNext" aria-label="다음 쪽">›</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var FB = {
+    action: 'https://docs.google.com/forms/d/e/1FAIpQLSfDo9o3y-iGV5ID0atdev1YgtlsIx9RMsamy73NLxqq4qnuhQ/formResponse',
+    fbzx: '6047621084632943907',
+    entries: { name: '1477034783', rating: '1909777466' },
+    options: { 'O': '전반적으로 맞음 (O)', '△': '반만 맞음 (△)', 'X': '맞지 않음 (X)' }
+  };
+  var REVIEW_URL = '../?c=review';
+  var KO_NUM = ['', '한', '두', '세', '네', '다섯', '여섯'];
+
+  var app = document.getElementById('app');
+  var state = { token: '', rid: '', env: null, payload: null, label: '' };
+
+  window.__DS = { stage: 'boot', pages: 0, digests: [], dims: [], feedback: null, errors: [] };
+
+  var te = new TextEncoder();
+  var td = new TextDecoder();
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function b64ToBytes(s) {
+    var bin = atob(s);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function bufToB64(buf) {
+    var b = new Uint8Array(buf), s = '';
+    for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+    return btoa(s);
+  }
+  function hex(buf) {
+    var b = new Uint8Array(buf), s = '';
+    for (var i = 0; i < b.length; i++) s += ('0' + b[i].toString(16)).slice(-2);
+    return s;
+  }
+  function safeEqual(a, b) {
+    if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+    var diff = 0;
+    for (var i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+    return diff === 0;
+  }
+  async function sha256Hex(text) {
+    return hex(await crypto.subtle.digest('SHA-256', te.encode(text)));
+  }
+  async function pbkdf2Bits(password, salt, iterations, bits) {
+    var base = await crypto.subtle.importKey('raw', te.encode(password), 'PBKDF2', false, ['deriveBits']);
+    return new Uint8Array(await crypto.subtle.deriveBits(
+      { name: 'PBKDF2', salt: salt, iterations: iterations, hash: 'SHA-256' }, base, bits));
+  }
+  async function aesKey(password, salt, iterations) {
+    var base = await crypto.subtle.importKey('raw', te.encode(password), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: salt, iterations: iterations, hash: 'SHA-256' },
+      base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  }
+
+  function renderInvalid() {
+    window.__DS.stage = 'invalid';
+    document.title = '두수재 · 결과지';
+    app.innerHTML = '' +
+      '<section class="hero">' +
+        '<p class="eyebrow">두수재 · 결과지</p>' +
+        '<h1>링크를 다시<br>확인해 주세요</h1>' +
+        '<p class="lead">받으신 메시지의 링크를 그대로 눌러 주시면<br>결과지가 열립니다.</p>' +
+      '</section>';
+  }
+
+  function validEnv(d) {
+    return !!(d && d.v === 1 && d.alg === 'AES-GCM-256' &&
+      d.kdf && typeof d.kdf.salt === 'string' && typeof d.kdf.iter === 'number' &&
+      typeof d.iv === 'string' && typeof d.ct === 'string' &&
+      d.code && typeof d.code.salt === 'string' && typeof d.code.hash === 'string' &&
+      typeof d.code.iter === 'number');
+  }
+
+  async function boot() {
+    var token = '';
+    try { token = new URLSearchParams(window.location.search).get('id') || ''; } catch (e) { token = ''; }
+    if (!/^[A-Za-z0-9_-]{16,64}$/.test(token)) { renderInvalid(); return; }
+    state.token = token;
+    var rid = (await sha256Hex('dusujae:rid:v1:' + token)).slice(0, 32);
+    state.rid = rid;
+    var res;
+    try {
+      res = await fetch('d/' + rid + '.json', { cache: 'no-store' });
+    } catch (e) { renderInvalid(); return; }
+    if (!res.ok) { renderInvalid(); return; }
+    var d = null;
+    try { d = await res.json(); } catch (e) { d = null; }
+    if (!validEnv(d)) { renderInvalid(); return; }
+    state.env = d;
+    renderLock();
+  }
+
+  function renderLock() {
+    window.__DS.stage = 'lock';
+    document.title = '두수재 · 결과지';
+    app.innerHTML = '' +
+      '<section class="hero">' +
+        '<p class="eyebrow">두수재 · 결과지</p>' +
+        '<h1>결과지를 여시려면<br>네 자리만 눌러 주세요</h1>' +
+        '<p class="lead">신청서에 적어 주신 생년월일의<br>월·일 네 자리입니다.<br>예: 5월 14일 → 0514</p>' +
+      '</section>' +
+      '<form id="lockForm" class="lock" novalidate autocomplete="off">' +
+        '<label class="lock-label" for="codeInput">생년월일 네 자리</label>' +
+        '<input id="codeInput" class="code-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" name="dcode" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="····" aria-describedby="lockErr">' +
+        '<p class="lock-err" id="lockErr" role="alert"></p>' +
+        '<button type="submit" class="btn-submit" id="unlockBtn"><span class="btn-label">결과지 열기</span><span class="arrow" aria-hidden="true">→</span></button>' +
+      '</form>' +
+      '<p class="lock-foot">보내 드린 분만 여실 수 있게 잠겨 있습니다.</p>';
+
+    var form = document.getElementById('lockForm');
+    var input = document.getElementById('codeInput');
+    var err = document.getElementById('lockErr');
+    var btn = document.getElementById('unlockBtn');
+    var label = btn.querySelector('.btn-label');
+
+    function showLockErr(msg) {
+      err.textContent = msg;
+      form.classList.remove('is-shake');
+      void form.offsetWidth;
+      form.classList.add('is-shake');
+    }
+
+    input.addEventListener('input', function () {
+      var v = input.value.replace(/[^0-9]/g, '').slice(0, 4);
+      if (v !== input.value) input.value = v;
+      if (err.textContent) err.textContent = '';
+    });
+    try { input.focus(); } catch (e) {}
+
+    form.addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      var code = input.value.trim();
+      if (!/^[0-9]{4}$/.test(code)) { showLockErr('숫자 네 자리를 눌러 주세요.'); input.focus(); return; }
+      btn.disabled = true;
+      label.textContent = '여는 중…';
+
+      var payload = null;
+      try {
+        var env = state.env;
+        var got = bufToB64(await pbkdf2Bits(code, b64ToBytes(env.code.salt), env.code.iter, 256));
+        if (!safeEqual(got, env.code.hash)) throw new Error('code');
+        var key = await aesKey(code + ':' + state.token, b64ToBytes(env.kdf.salt), env.kdf.iter);
+        var plain = await crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: b64ToBytes(env.iv), additionalData: te.encode('dusujae-result-v1') },
+          key, b64ToBytes(env.ct));
+        payload = JSON.parse(td.decode(plain));
+        if (!payload || !Array.isArray(payload.pages) || !payload.pages.length) throw new Error('data');
+      } catch (e) {
+        btn.disabled = false;
+        label.textContent = '결과지 열기';
+        input.value = '';
+        showLockErr('네 자리가 맞지 않습니다. 신청서에 적어 주신 생년월일을 확인해 주세요.');
+        input.focus();
+        return;
+      }
+      await renderReport(payload);
+    });
+  }
+
+  async function renderReport(payload) {
+    state.payload = payload;
+    state.label = typeof payload.label === 'string' ? payload.label : '';
+    var pages = payload.pages;
+    var n = pages.length;
+
+    var digests = [];
+    for (var i = 0; i < n; i++) {
+      try {
+        var raw = b64ToBytes(String(pages[i].img).split(',')[1]);
+        var dg = hex(await crypto.subtle.digest('SHA-256', raw));
+        digests.push(dg);
+        if (pages[i].sha256 && pages[i].sha256 !== dg) window.__DS.errors.push('digest-' + i);
+      } catch (e) {
+        digests.push('');
+        window.__DS.errors.push('page-' + i);
+      }
+    }
+
+    var nWord = KO_NUM[n] || String(n);
+    app.innerHTML = '' +
+      '<section class="hero rep-hero">' +
+        '<p class="eyebrow">두수재 · 결과지</p>' +
+        '<h1>결과지, ' + esc(nWord) + '장</h1>' +
+        '<p class="lead">그림을 누르면 크게 보실 수 있습니다.<br>좌우로 넘기며 보셔도 됩니다.</p>' +
+      '</section>' +
+      '<ol class="pages" id="pages"></ol>' +
+      '<section class="feedback" id="feedback">' +
+        '<p class="eyebrow">결과지 확인</p>' +
+        '<h2 class="fb-title">읽어 보시고,<br>한 번만 눌러 주세요</h2>' +
+        '<p class="lead">오늘 결과지가 실제와 얼마나 맞았나요?</p>' +
+        '<div class="ox" id="oxRow" role="group" aria-label="결과지 평가">' +
+          '<button type="button" class="ox-btn" data-rate="O" aria-label="맞음, O"><span class="ox-mark">O</span><span class="ox-sub">맞음</span></button>' +
+          '<button type="button" class="ox-btn" data-rate="\u25B3" aria-label="반만 맞음"><span class="ox-mark">\u25B3</span><span class="ox-sub">반만</span></button>' +
+          '<button type="button" class="ox-btn" data-rate="X" aria-label="맞지 않음, X"><span class="ox-mark">X</span><span class="ox-sub">아님</span></button>' +
+        '</div>' +
+        '<p class="ox-err" id="fbErr" role="alert"></p>' +
+        '<div class="ox-done" id="fbDone" hidden>' +
+          '<p class="ox-done-title">고맙습니다.</p>' +
+          '<p class="ox-done-lead">답을 잘 받았습니다. 한 줄 메모를 더 남기시려면<br>결과지 확인 화면으로 이어 주세요.</p>' +
+          '<a class="ox-link" href="' + REVIEW_URL + '">한 줄 메모 남기기 <span class="arrow" aria-hidden="true">→</span></a>' +
+        '</div>' +
+        '<p class="ox-foot">누르면 답이 바로 보내집니다. · <a href="' + REVIEW_URL + '">결과지 확인 화면 열기</a></p>' +
+      '</section>';
+
+    var list = document.getElementById('pages');
+    pages.forEach(function (p, idx) {
+      var li = document.createElement('li');
+      li.className = 'sheet';
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sheet-btn';
+      b.setAttribute('aria-label', (idx + 1) + '쪽 크게 보기');
+      b.addEventListener('click', function () { openLightbox(idx); });
+      var img = document.createElement('img');
+      img.src = p.img;
+      img.width = p.w;
+      img.height = p.h;
+      img.alt = '두수재 결과지 ' + (idx + 1) + '쪽';
+      b.appendChild(img);
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+
+    bindFeedback();
+
+    window.__DS.pages = n;
+    window.__DS.digests = digests;
+    window.__DS.dims = pages.map(function (p) { return [p.w, p.h]; });
+    window.__DS.stage = 'open';
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  /* ── O/X feedback → 기존 리포트 확인 구글 폼 ── */
+  function bindFeedback() {
+    var row = document.getElementById('oxRow');
+    var err = document.getElementById('fbErr');
+    var done = document.getElementById('fbDone');
+    var sending = false;
+    if (!row) return;
+    row.addEventListener('click', function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest('.ox-btn') : null;
+      if (!btn || sending) return;
+      var rate = btn.getAttribute('data-rate');
+      if (!FB.options[rate]) return;
+      sending = true;
+      err.textContent = '';
+      var btns = row.querySelectorAll('.ox-btn');
+      for (var i = 0; i < btns.length; i++) btns[i].disabled = true;
+      btn.classList.add('is-on');
+
+      var params = new URLSearchParams();
+      params.append('entry.' + FB.entries.name, (state.label || '두수재 결과지'));
+      params.append('entry.' + FB.entries.rating, FB.options[rate]);
+      params.append('fvv', '1');
+      params.append('partialResponse', '[null,null,"' + FB.fbzx + '"]');
+      params.append('pageHistory', '0');
+      params.append('fbzx', FB.fbzx);
+      params.append('submissionTimestamp', '-1');
+
+      fetch(FB.action, { method: 'POST', mode: 'no-cors', credentials: 'omit', body: params })
+        .then(function () {
+          window.__DS.feedback = rate;
+          row.hidden = true;
+          done.hidden = false;
+        })
+        .catch(function () {
+          sending = false;
+          btn.classList.remove('is-on');
+          for (var k = 0; k < btns.length; k++) btns[k].disabled = false;
+          err.textContent = '보내지 못했습니다. 연결을 확인하신 뒤 다시 눌러 주세요.';
+        });
+    });
+  }
+
+  /* ── Lightbox ─────────────────────────────── */
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbStage = document.getElementById('lbStage');
+  var lbCount = document.getElementById('lbCount');
+  var lbDots = document.getElementById('lbDots');
+  var lbZoomBtn = document.getElementById('lbZoom');
+  var lbPrev = document.getElementById('lbPrev');
+  var lbNext = document.getElementById('lbNext');
+  var lbOpen = false, lbIndex = 0, lbZoom = 1;
+
+  function openLightbox(i) {
+    var pages = state.payload ? state.payload.pages : [];
+    if (!pages.length) return;
+    lbOpen = true;
+    lb.hidden = false;
+    document.body.classList.add('lb-open');
+    lbDots.innerHTML = '';
+    pages.forEach(function (_, k) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'lb-dot';
+      dot.setAttribute('aria-label', (k + 1) + '쪽 보기');
+      dot.addEventListener('click', function () { showLb(k); });
+      lbDots.appendChild(dot);
+    });
+    showLb(i);
+    window.__DS.lightbox = { open: true, index: i, zoom: 1 };
+    try { document.getElementById('lbClose').focus(); } catch (e) {}
+  }
+
+  function showLb(i) {
+    var pages = state.payload.pages;
+    lbIndex = Math.max(0, Math.min(pages.length - 1, i));
+    lbImg.src = pages[lbIndex].img;
+    lbImg.alt = '두수재 결과지 ' + (lbIndex + 1) + '쪽';
+    lbCount.textContent = (lbIndex + 1) + ' / ' + pages.length;
+    setZoom(1);
+    var dots = lbDots.querySelectorAll('.lb-dot');
+    for (var k = 0; k < dots.length; k++) dots[k].classList.toggle('is-on', k === lbIndex);
+    lbPrev.disabled = lbIndex === 0;
+    lbNext.disabled = lbIndex === pages.length - 1;
+    window.__DS.lightbox = { open: lbOpen, index: lbIndex, zoom: lbZoom };
+  }
+
+  function setZoom(z) {
+    lbZoom = z;
+    if (z === 1) {
+      lbStage.classList.remove('is-zoom');
+      lbImg.style.width = '100%';
+      lbStage.scrollLeft = 0;
+      lbStage.scrollTop = 0;
+    } else {
+      lbStage.classList.add('is-zoom');
+      lbImg.style.width = (z * 100) + '%';
+    }
+    lbZoomBtn.textContent = z === 1 ? '확대' : (z === 2 ? '더 크게' : '원래대로');
+    lbZoomBtn.setAttribute('aria-pressed', z === 1 ? 'false' : 'true');
+    if (window.__DS.lightbox) {
+      window.__DS.lightbox.open = lbOpen;
+      window.__DS.lightbox.index = lbIndex;
+      window.__DS.lightbox.zoom = lbZoom;
+    }
+  }
+
+  function zoomAt(clientX, clientY) {
+    var next = lbZoom === 1 ? 2 : (lbZoom === 2 ? 3 : 1);
+    var rx = 0.5, ry = 0.15;
+    if (typeof clientX === 'number' && lbStage.clientWidth) {
+      rx = Math.max(0, Math.min(1, clientX / lbStage.clientWidth));
+    }
+    if (typeof clientY === 'number' && lbStage.clientHeight) {
+      ry = Math.max(0, Math.min(1, (clientY - lbStage.getBoundingClientRect().top) / lbStage.clientHeight));
+    }
+    setZoom(next);
+    if (next > 1) {
+      lbStage.scrollLeft = (lbStage.scrollWidth - lbStage.clientWidth) * rx;
+      lbStage.scrollTop = (lbStage.scrollHeight - lbStage.clientHeight) * ry;
+    }
+  }
+
+  function closeLightbox() {
+    lbOpen = false;
+    lb.hidden = true;
+    document.body.classList.remove('lb-open');
+    lbImg.removeAttribute('src');
+    if (window.__DS.lightbox) window.__DS.lightbox.open = false;
+  }
+
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  lbZoomBtn.addEventListener('click', function () { zoomAt(); });
+  lbPrev.addEventListener('click', function () { if (lbIndex > 0) showLb(lbIndex - 1); });
+  lbNext.addEventListener('click', function () { if (lbIndex < state.payload.pages.length - 1) showLb(lbIndex + 1); });
+  lbImg.addEventListener('dblclick', function (ev) { ev.preventDefault(); zoomAt(ev.clientX, ev.clientY); });
+
+  var lastTap = 0, tapX = 0, tapY = 0;
+  var touchStart = null, swiped = false;
+  lbStage.addEventListener('touchstart', function (ev) {
+    if (ev.touches.length !== 1) { touchStart = null; return; }
+    var t = ev.touches[0];
+    touchStart = { x: t.clientX, y: t.clientY, at: Date.now() };
+    swiped = false;
+  }, { passive: true });
+  lbStage.addEventListener('touchend', function (ev) {
+    if (!touchStart) return;
+    var t = (ev.changedTouches && ev.changedTouches[0]) || null;
+    if (!t) { touchStart = null; return; }
+    var dx = t.clientX - touchStart.x;
+    var dy = t.clientY - touchStart.y;
+    var dt = Date.now() - touchStart.at;
+    var endX = t.clientX, endY = t.clientY;
+    touchStart = null;
+    if (lbZoom === 1 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      swiped = true;
+      if (dx < 0) { if (lbIndex < state.payload.pages.length - 1) showLb(lbIndex + 1); }
+      else { if (lbIndex > 0) showLb(lbIndex - 1); }
+      return;
+    }
+    if (!swiped && Math.abs(dx) < 12 && Math.abs(dy) < 12 && dt < 320) {
+      var now = Date.now();
+      if (now - lastTap < 320 && Math.abs(endX - tapX) < 24 && Math.abs(endY - tapY) < 24) {
+        zoomAt(endX, endY);
+        lastTap = 0;
+      } else {
+        lastTap = now; tapX = endX; tapY = endY;
+      }
+    }
+  }, { passive: true });
+
+  document.addEventListener('keydown', function (ev) {
+    if (!lbOpen) return;
+    if (ev.key === 'Escape') { ev.preventDefault(); closeLightbox(); }
+    else if (ev.key === 'ArrowLeft') { ev.preventDefault(); if (lbIndex > 0) showLb(lbIndex - 1); }
+    else if (ev.key === 'ArrowRight') { ev.preventDefault(); if (lbIndex < state.payload.pages.length - 1) showLb(lbIndex + 1); }
+  });
+
+  window.__DS.openLightbox = openLightbox;
+  window.__DS.closeLightbox = closeLightbox;
+
+  boot();
+})();
+</script>
+</body>
+</html>
