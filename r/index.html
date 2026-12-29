@@ -234,6 +234,23 @@ body.lb-open{overflow:hidden}
 }
 .sheet-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .sheet-btn img{display:block;width:100%;height:auto}
+.sheet-err{
+  margin:0;padding:18px 14px;
+  background:#FFFDF8;border:1px solid var(--line);
+  font-family:var(--sans);font-size:13px;line-height:1.7;color:var(--ink-80);text-align:center;
+}
+.sheet-retry{
+  margin-top:8px;padding:8px 14px;
+  background:transparent;border:1px solid var(--line-2);border-radius:2px;
+  font-family:var(--sans);font-size:13px;color:var(--ink);cursor:pointer;
+}
+.lead-note{display:block;margin-top:6px;font-family:var(--sans);font-size:13px;line-height:1.65;color:var(--ink-62)}
+.state-btn{
+  display:inline-block;margin-top:16px;padding:13px 22px;
+  background:var(--ink);color:var(--paper);border:1px solid var(--ink);border-radius:2px;
+  font-family:var(--serif);font-size:15px;letter-spacing:.04em;cursor:pointer;
+}
+.state-btn[disabled]{opacity:.55;cursor:default}
 
 /* ── Feedback ─────────────────────────────── */
 .feedback{
@@ -520,6 +537,14 @@ body.lb-open{overflow:hidden}
   var app = document.getElementById('app');
   var state = { token: '', rid: '', env: null, payload: null, label: '' };
 
+  var FB_STORE_PREFIX = 'dusujae_fb_v1:';
+  function fbStored() {
+    try { return window.localStorage.getItem(FB_STORE_PREFIX + state.rid) || ''; } catch (e) { return ''; }
+  }
+  function fbMark(rate) {
+    try { window.localStorage.setItem(FB_STORE_PREFIX + state.rid, rate); } catch (e) {}
+  }
+
   window.__DS = { stage: 'boot', pages: 0, digests: [], dims: [], feedback: null, errors: [] };
 
   var te = new TextEncoder();
@@ -578,6 +603,35 @@ body.lb-open{overflow:hidden}
       '</section>';
   }
 
+  function renderGone() {
+    window.__DS.stage = 'gone';
+    document.title = '두수재 · 결과지';
+    app.innerHTML = '' +
+      '<section class="hero">' +
+        '<p class="eyebrow">두수재 · 결과지</p>' +
+        '<h1>닫혔거나 만료된<br>링크입니다</h1>' +
+        '<p class="lead">받으신 링크가 더 이상 열리지 않습니다.<br>새 링크가 필요하시면 오픈카톡 1:1 방으로<br>한 줄만 남겨 주세요.</p>' +
+      '</section>';
+  }
+
+  function renderOffline() {
+    window.__DS.stage = 'offline';
+    document.title = '두수재 · 결과지';
+    app.innerHTML = '' +
+      '<section class="hero">' +
+        '<p class="eyebrow">두수재 · 결과지</p>' +
+        '<h1>연결이 되지<br>않았습니다</h1>' +
+        '<p class="lead">전화·와이파이 연결을 확인하신 뒤<br>아래 버튼을 한 번 더 눌러 주세요.</p>' +
+        '<button type="button" class="state-btn" id="retryBtn">다시 시도</button>' +
+      '</section>';
+    var rb = document.getElementById('retryBtn');
+    if (rb) rb.addEventListener('click', function () {
+      rb.disabled = true;
+      rb.textContent = '다시 여는 중…';
+      boot();
+    });
+  }
+
   function validEnv(d) {
     return !!(d && d.v === 1 && d.alg === 'AES-GCM-256' &&
       d.kdf && typeof d.kdf.salt === 'string' && typeof d.kdf.iter === 'number' &&
@@ -596,8 +650,9 @@ body.lb-open{overflow:hidden}
     var res;
     try {
       res = await fetch('d/' + rid + '.json', { cache: 'no-store' });
-    } catch (e) { renderInvalid(); return; }
-    if (!res.ok) { renderInvalid(); return; }
+    } catch (e) { renderOffline(); return; }
+    if (res.status === 404 || res.status === 410) { renderGone(); return; }
+    if (!res.ok) { renderOffline(); return; }
     var d = null;
     try { d = await res.json(); } catch (e) { d = null; }
     if (!validEnv(d)) { renderInvalid(); return; }
@@ -608,11 +663,20 @@ body.lb-open{overflow:hidden}
   function renderLock() {
     window.__DS.stage = 'lock';
     document.title = '두수재 · 결과지';
+    var cal = state.env && state.env.cal;
+    var leadHtml;
+    if (cal === 'lunar') {
+      leadHtml = '신청서에 적어 주신 <b>음력</b> 생일의<br>월·일 네 자리입니다.<br>예: 음력 5월 14일 → 0514<br><span class="lead-note">음력 윤달이면 윤달의 월·일 그대로입니다.</span>';
+    } else if (cal === 'solar') {
+      leadHtml = '신청서에 적어 주신 <b>양력</b> 생일의<br>월·일 네 자리입니다.<br>예: 양력 5월 14일 → 0514';
+    } else {
+      leadHtml = '신청서에 적어 주신 생년월일의<br>월·일 네 자리입니다.<br>양력으로 적으셨으면 양력, 음력으로 적으셨으면 음력 그대로입니다.<br><span class="lead-note">예: 5월 14일 → 0514 · 1월 5일 → 0105 · 윤달이면 윤달 그대로</span>';
+    }
     app.innerHTML = '' +
       '<section class="hero">' +
         '<p class="eyebrow">두수재 · 결과지</p>' +
         '<h1>결과지를 여시려면<br>네 자리만 눌러 주세요</h1>' +
-        '<p class="lead">신청서에 적어 주신 생년월일의<br>월·일 네 자리입니다.<br>예: 5월 14일 → 0514</p>' +
+        '<p class="lead">' + leadHtml + '</p>' +
       '</section>' +
       '<form id="lockForm" class="lock" novalidate autocomplete="off">' +
         '<label class="lock-label" for="codeInput">생년월일 네 자리</label>' +
@@ -664,7 +728,7 @@ body.lb-open{overflow:hidden}
         btn.disabled = false;
         label.textContent = '결과지 열기';
         input.value = '';
-        showLockErr('네 자리가 맞지 않습니다. 신청서에 적어 주신 생년월일을 확인해 주세요.');
+        showLockErr('네 자리가 맞지 않습니다. 신청서에 적어 주신 달력(양력·음력) 그대로의 생일 월·일을 확인해 주세요.');
         input.focus();
         return;
       }
@@ -731,6 +795,21 @@ body.lb-open{overflow:hidden}
       img.width = p.w;
       img.height = p.h;
       img.alt = '두수재 결과지 ' + (idx + 1) + '쪽';
+      img.addEventListener('error', function () {
+        if (li.querySelector('.sheet-err')) return;
+        b.style.display = 'none';
+        var pe = document.createElement('p');
+        pe.className = 'sheet-err';
+        pe.textContent = '이 쪽 그림을 불러오지 못했습니다. 연결을 확인하신 뒤 다시 불러와 주세요.';
+        var rbtn = document.createElement('button');
+        rbtn.type = 'button';
+        rbtn.className = 'sheet-retry';
+        rbtn.textContent = '다시 불러오기';
+        rbtn.addEventListener('click', function () { try { location.reload(); } catch (e) {} });
+        pe.appendChild(document.createElement('br'));
+        pe.appendChild(rbtn);
+        li.appendChild(pe);
+      });
       b.appendChild(img);
       li.appendChild(b);
       list.appendChild(li);
@@ -752,6 +831,13 @@ body.lb-open{overflow:hidden}
     var done = document.getElementById('fbDone');
     var sending = false;
     if (!row) return;
+    var prevRate = fbStored();
+    if (prevRate) {
+      row.hidden = true;
+      done.hidden = false;
+      window.__DS.feedback = prevRate;
+      return;
+    }
     row.addEventListener('click', function (ev) {
       var btn = ev.target && ev.target.closest ? ev.target.closest('.ox-btn') : null;
       if (!btn || sending) return;
@@ -772,8 +858,9 @@ body.lb-open{overflow:hidden}
       params.append('fbzx', FB.fbzx);
       params.append('submissionTimestamp', '-1');
 
-      fetch(FB.action, { method: 'POST', mode: 'no-cors', credentials: 'omit', body: params })
+      fetch(FB.action, { method: 'POST', mode: 'no-cors', credentials: 'omit', body: params, keepalive: true })
         .then(function () {
+          fbMark(rate);
           window.__DS.feedback = rate;
           row.hidden = true;
           done.hidden = false;
@@ -796,7 +883,7 @@ body.lb-open{overflow:hidden}
   var lbZoomBtn = document.getElementById('lbZoom');
   var lbPrev = document.getElementById('lbPrev');
   var lbNext = document.getElementById('lbNext');
-  var lbOpen = false, lbIndex = 0, lbZoom = 1;
+  var lbOpen = false, lbIndex = 0, lbZoom = 1, lbPushed = false;
 
   function openLightbox(i) {
     var pages = state.payload ? state.payload.pages : [];
@@ -815,6 +902,9 @@ body.lb-open{overflow:hidden}
     });
     showLb(i);
     window.__DS.lightbox = { open: true, index: i, zoom: 1 };
+    if (!lbPushed) {
+      try { history.pushState({ dsLightbox: 1 }, ''); lbPushed = true; } catch (e) {}
+    }
     try { document.getElementById('lbClose').focus(); } catch (e) {}
   }
 
@@ -868,13 +958,26 @@ body.lb-open{overflow:hidden}
     }
   }
 
-  function closeLightbox() {
+  function hideLightbox() {
     lbOpen = false;
     lb.hidden = true;
     document.body.classList.remove('lb-open');
     lbImg.removeAttribute('src');
     if (window.__DS.lightbox) window.__DS.lightbox.open = false;
   }
+
+  function closeLightbox() {
+    var was = lbOpen;
+    hideLightbox();
+    if (was && lbPushed) {
+      lbPushed = false;
+      try { history.back(); } catch (e) {}
+    }
+  }
+
+  window.addEventListener('popstate', function () {
+    if (lbOpen) { lbPushed = false; hideLightbox(); }
+  });
 
   document.getElementById('lbClose').addEventListener('click', closeLightbox);
   lbZoomBtn.addEventListener('click', function () { zoomAt(); });
@@ -883,14 +986,33 @@ body.lb-open{overflow:hidden}
   lbImg.addEventListener('dblclick', function (ev) { ev.preventDefault(); zoomAt(ev.clientX, ev.clientY); });
 
   var lastTap = 0, tapX = 0, tapY = 0;
-  var touchStart = null, swiped = false;
+  var touchStart = null, swiped = false, pinchStart = null;
+
+  function pinchDist(a, b) {
+    var dx = a.clientX - b.clientX, dy = a.clientY - b.clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
   lbStage.addEventListener('touchstart', function (ev) {
-    if (ev.touches.length !== 1) { touchStart = null; return; }
+    if (ev.touches.length === 2) {
+      pinchStart = { d: pinchDist(ev.touches[0], ev.touches[1]), z: lbZoom };
+      touchStart = null;
+      return;
+    }
+    if (ev.touches.length !== 1) { touchStart = null; pinchStart = null; return; }
     var t = ev.touches[0];
     touchStart = { x: t.clientX, y: t.clientY, at: Date.now() };
     swiped = false;
   }, { passive: true });
+  lbStage.addEventListener('touchmove', function (ev) {
+    if (!pinchStart || ev.touches.length !== 2) return;
+    var ratio = pinchDist(ev.touches[0], ev.touches[1]) / (pinchStart.d || 1);
+    var want = ratio >= 1.6 ? 3 : (ratio >= 1.2 ? 2 : (ratio <= 0.85 ? 1 : lbZoom));
+    if (want !== lbZoom) setZoom(want);
+    if (ev.cancelable) ev.preventDefault();
+  }, { passive: false });
   lbStage.addEventListener('touchend', function (ev) {
+    if (ev.touches.length < 2) pinchStart = null;
     if (!touchStart) return;
     var t = (ev.changedTouches && ev.changedTouches[0]) || null;
     if (!t) { touchStart = null; return; }
