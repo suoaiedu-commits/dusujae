@@ -350,6 +350,107 @@ body.lb-open{overflow:hidden}
 }
 .ox-foot a{color:var(--ink-62);text-decoration:none;border-bottom:1px solid var(--line)}
 
+/* ── Follow-up question · answer ───────────── */
+.followup{
+  margin-top:30px;
+  padding:22px 18px 22px;
+  background:#FFFDF8;
+  border:1px solid var(--line);
+  border-radius:2px;
+  box-shadow:0 8px 22px rgba(20,35,60,.05);
+  text-align:left;
+}
+.followup[hidden]{display:none}
+.fu-guide{
+  margin:0;
+  font-size:15px;
+  line-height:1.65;
+  color:var(--ink-80);
+  letter-spacing:-.01em;
+  word-break:keep-all;
+}
+.fu-form{margin:14px 0 0}
+.fu-form[hidden]{display:none}
+.fu-input{
+  -webkit-appearance:none;appearance:none;
+  display:block;width:100%;min-height:96px;
+  margin:0;padding:12px 13px;
+  background:#FFFDF8;
+  border:1px solid var(--line-2);
+  border-radius:2px;
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:15.5px;
+  line-height:1.65;
+  letter-spacing:-.01em;
+  resize:vertical;
+  outline:none;
+  caret-color:var(--seal);
+}
+.fu-input::placeholder{color:var(--ink-40)}
+.fu-input:focus{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.fu-err{
+  min-height:18px;margin:8px 0 0;
+  font-family:var(--sans);font-size:12.5px;line-height:1.6;
+  color:var(--seal);letter-spacing:-.01em;
+}
+.fu-err:empty{visibility:hidden}
+.fu-btn{
+  -webkit-appearance:none;appearance:none;
+  width:100%;display:flex;align-items:center;justify-content:center;
+  margin-top:4px;padding:15px 18px 14px;
+  background:var(--ink);color:var(--paper);
+  border:1px solid var(--ink);border-radius:2px;
+  font-family:var(--serif);font-size:16px;font-weight:500;
+  letter-spacing:.06em;line-height:1.3;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:opacity .16s ease;
+}
+.fu-btn:hover{opacity:.9}
+.fu-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.fu-btn[disabled]{opacity:.55;cursor:default}
+.fu-done{padding:4px 0 2px}
+.fu-done[hidden]{display:none}
+.fu-done-text{
+  margin:0;
+  font-size:15px;line-height:1.7;
+  color:var(--ink-80);letter-spacing:-.01em;word-break:keep-all;
+}
+.fu-answer{
+  margin-top:30px;
+  padding:24px 18px 24px;
+  background:#FFFDF8;
+  border:1px solid var(--line);
+  border-radius:2px;
+  box-shadow:0 8px 22px rgba(20,35,60,.05);
+  text-align:left;
+}
+.fu-answer[hidden]{display:none}
+.fu-answer .eyebrow{margin:0}
+.fu-q{
+  margin:14px 0 0;padding:12px 13px 13px;
+  background:var(--paper);
+  border:1px solid var(--line);border-radius:2px;
+}
+.fu-label{
+  display:block;
+  font-family:var(--sans);font-size:11px;font-weight:500;
+  letter-spacing:.16em;color:var(--ink-62);
+}
+.fu-q-text{
+  margin:5px 0 0;
+  font-size:14.5px;line-height:1.7;
+  color:var(--ink-80);letter-spacing:-.01em;
+  word-break:keep-all;white-space:pre-line;
+}
+.fu-a-label{margin-top:18px}
+.fu-a-text{
+  margin:6px 0 0;
+  font-size:15.5px;line-height:1.8;
+  color:var(--ink);letter-spacing:-.01em;
+  word-break:keep-all;white-space:pre-line;
+}
+
 /* ── Lightbox ─────────────────────────────── */
 .lightbox{
   position:fixed;
@@ -528,7 +629,7 @@ body.lb-open{overflow:hidden}
   var FB = {
     action: 'https://docs.google.com/forms/d/e/1FAIpQLSfDo9o3y-iGV5ID0atdev1YgtlsIx9RMsamy73NLxqq4qnuhQ/formResponse',
     fbzx: '6047621084632943907',
-    entries: { name: '1477034783', rating: '1909777466' },
+    entries: { name: '1477034783', rating: '1909777466', memo: '1986138392' },
     options: { 'O': '전반적으로 맞음 (O)', '△': '반만 맞음 (△)', 'X': '맞지 않음 (X)' }
   };
   var REVIEW_URL = '../?c=review';
@@ -538,14 +639,21 @@ body.lb-open{overflow:hidden}
   var state = { token: '', rid: '', env: null, payload: null, label: '' };
 
   var FB_STORE_PREFIX = 'dusujae_fb_v1:';
+  var FU_STORE_PREFIX = 'dusujae_fu_v1:';
   function fbStored() {
     try { return window.localStorage.getItem(FB_STORE_PREFIX + state.rid) || ''; } catch (e) { return ''; }
   }
   function fbMark(rate) {
     try { window.localStorage.setItem(FB_STORE_PREFIX + state.rid, rate); } catch (e) {}
   }
+  function fuStored() {
+    try { return window.localStorage.getItem(FU_STORE_PREFIX + state.rid) || ''; } catch (e) { return ''; }
+  }
+  function fuMark() {
+    try { window.localStorage.setItem(FU_STORE_PREFIX + state.rid, new Date().toISOString()); } catch (e) {}
+  }
 
-  window.__DS = { stage: 'boot', pages: 0, digests: [], dims: [], feedback: null, errors: [] };
+  window.__DS = { stage: 'boot', pages: 0, digests: [], dims: [], feedback: null, followup: null, errors: [] };
 
   var te = new TextEncoder();
   var td = new TextDecoder();
@@ -756,6 +864,35 @@ body.lb-open{overflow:hidden}
     }
 
     var nWord = KO_NUM[n] || String(n);
+    var fuAns = (payload.followup_answer && typeof payload.followup_answer === 'object' &&
+      typeof payload.followup_answer.answer === 'string' && payload.followup_answer.answer.trim())
+      ? payload.followup_answer : null;
+    var fuHtml = '';
+    if (payload.allow_followup === true) {
+      fuHtml += '' +
+        '<section class="followup" id="followup" aria-label="추가 질문">' +
+          '<p class="fu-guide">리포트를 읽고 궁금한 점이나 문의 사항이 있으면 적어 주세요. (1회)</p>' +
+          '<form class="fu-form" id="fuForm" novalidate autocomplete="off">' +
+            '<label class="sr-only" for="fuInput">추가 질문</label>' +
+            '<textarea class="fu-input" id="fuInput" name="fuq" rows="3" maxlength="500" placeholder="궁금한 점을 적어 주세요"></textarea>' +
+            '<p class="fu-err" id="fuErr" role="alert"></p>' +
+            '<button type="submit" class="fu-btn" id="fuBtn">추가 질문 보내기</button>' +
+          '</form>' +
+          '<div class="fu-done" id="fuDone" hidden>' +
+            '<p class="fu-done-text">감사합니다. 답변이 준비되면 바로 알려 드리겠습니다.</p>' +
+          '</div>' +
+        '</section>';
+    }
+    if (fuAns) {
+      var fuQ = (typeof fuAns.question === 'string' && fuAns.question.trim()) ? String(fuAns.question) : '';
+      fuHtml += '' +
+        '<section class="fu-answer" id="fuAnswer" aria-label="추가 질문 답변">' +
+          '<p class="eyebrow">추가 질문 답변</p>' +
+          (fuQ ? '<div class="fu-q"><span class="fu-label">질문</span><p class="fu-q-text">' + esc(fuQ) + '</p></div>' : '') +
+          '<span class="fu-label fu-a-label">답변</span>' +
+          '<p class="fu-a-text">' + esc(String(fuAns.answer)) + '</p>' +
+        '</section>';
+    }
     app.innerHTML = '' +
       '<section class="hero rep-hero">' +
         '<p class="eyebrow">두수재 · 결과지</p>' +
@@ -779,7 +916,8 @@ body.lb-open{overflow:hidden}
           '<a class="ox-link" href="' + REVIEW_URL + '">한 줄 메모 남기기 <span class="arrow" aria-hidden="true">→</span></a>' +
         '</div>' +
         '<p class="ox-foot">누르면 답이 바로 보내집니다. · <a href="' + REVIEW_URL + '">결과지 확인 화면 열기</a></p>' +
-      '</section>';
+      '</section>' +
+      fuHtml;
 
     var list = document.getElementById('pages');
     pages.forEach(function (p, idx) {
@@ -816,6 +954,7 @@ body.lb-open{overflow:hidden}
     });
 
     bindFeedback();
+    bindFollowup();
 
     window.__DS.pages = n;
     window.__DS.digests = digests;
@@ -869,6 +1008,79 @@ body.lb-open{overflow:hidden}
           sending = false;
           btn.classList.remove('is-on');
           for (var k = 0; k < btns.length; k++) btns[k].disabled = false;
+          err.textContent = '보내지 못했습니다. 연결을 확인하신 뒤 다시 눌러 주세요.';
+        });
+    });
+  }
+
+  /* ── 1회 추가 질문 → 기존 리포트 O/X 확인 구글 폼 (메모 칸) ── */
+  function bindFollowup() {
+    var sec = document.getElementById('followup');
+    var fuAns = state.payload && state.payload.followup_answer;
+    var answered = !!(fuAns && typeof fuAns === 'object' && typeof fuAns.answer === 'string' && fuAns.answer.trim());
+    if (!sec) {
+      window.__DS.followup = { allowed: false, sent: false, answered: answered };
+      return;
+    }
+    var form = document.getElementById('fuForm');
+    var input = document.getElementById('fuInput');
+    var err = document.getElementById('fuErr');
+    var btn = document.getElementById('fuBtn');
+    var done = document.getElementById('fuDone');
+    var guide = sec.querySelector('.fu-guide');
+    if (answered) {
+      sec.hidden = true;
+      window.__DS.followup = { allowed: true, sent: true, answered: true };
+      return;
+    }
+    if (fuStored()) {
+      form.hidden = true;
+      if (guide) guide.hidden = true;
+      done.hidden = false;
+      window.__DS.followup = { allowed: true, sent: true, answered: false };
+      return;
+    }
+    window.__DS.followup = { allowed: true, sent: false, answered: false };
+    var sending = false;
+    input.addEventListener('input', function () { if (err.textContent) err.textContent = ''; });
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (sending) return;
+      var q = (input.value || '').trim();
+      if (q.length < 2) {
+        err.textContent = '궁금한 점을 한 줄 적어 주세요.';
+        try { input.focus(); } catch (e) {}
+        return;
+      }
+      sending = true;
+      err.textContent = '';
+      btn.disabled = true;
+      btn.textContent = '보내는 중…';
+      var rate = fbStored();
+      var ratingValue = FB.options[rate] || FB.options['O'];
+      var params = new URLSearchParams();
+      params.append('entry.' + FB.entries.name, (state.label || '두수재 결과지') + ' [추가질문]');
+      params.append('entry.' + FB.entries.rating, ratingValue);
+      params.append('entry.' + FB.entries.memo, q);
+      params.append('fvv', '1');
+      params.append('partialResponse', '[null,null,"' + FB.fbzx + '"]');
+      params.append('pageHistory', '0');
+      params.append('fbzx', FB.fbzx);
+      params.append('submissionTimestamp', '-1');
+
+      fetch(FB.action, { method: 'POST', mode: 'no-cors', credentials: 'omit', body: params, keepalive: true })
+        .then(function () {
+          fuMark();
+          window.__DS.followup = { allowed: true, sent: true, answered: false };
+          window.__DS.followupText = q;
+          form.hidden = true;
+          if (guide) guide.hidden = true;
+          done.hidden = false;
+        })
+        .catch(function () {
+          sending = false;
+          btn.disabled = false;
+          btn.textContent = '추가 질문 보내기';
           err.textContent = '보내지 못했습니다. 연결을 확인하신 뒤 다시 눌러 주세요.';
         });
     });
