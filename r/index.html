@@ -203,6 +203,16 @@ body.lb-open{overflow:hidden}
   line-height:1.7;
   word-break:keep-all;
 }
+.sample-foot{
+  margin:26px 0 0;
+  font-family:var(--sans);
+  font-size:11.5px;
+  letter-spacing:.02em;
+  color:var(--ink-40);
+  text-align:center;
+  line-height:1.7;
+  word-break:keep-all;
+}
 
 /* ── Report pages ─────────────────────────── */
 .rep-hero{padding-top:34px}
@@ -636,7 +646,7 @@ body.lb-open{overflow:hidden}
   var KO_NUM = ['', '한', '두', '세', '네', '다섯', '여섯'];
 
   var app = document.getElementById('app');
-  var state = { token: '', rid: '', env: null, payload: null, label: '' };
+  var state = { token: '', rid: '', env: null, payload: null, label: '', isPublic: false };
 
   var FB_STORE_PREFIX = 'dusujae_fb_v1:';
   var FU_STORE_PREFIX = 'dusujae_fu_v1:';
@@ -653,7 +663,7 @@ body.lb-open{overflow:hidden}
     try { window.localStorage.setItem(FU_STORE_PREFIX + state.rid, new Date().toISOString()); } catch (e) {}
   }
 
-  window.__DS = { stage: 'boot', pages: 0, digests: [], dims: [], feedback: null, followup: null, errors: [] };
+  window.__DS = { stage: 'boot', pages: 0, digests: [], dims: [], feedback: null, followup: null, errors: [], public: false };
 
   var te = new TextEncoder();
   var td = new TextDecoder();
@@ -748,6 +758,26 @@ body.lb-open{overflow:hidden}
       typeof d.code.iter === 'number');
   }
 
+  /* ── 공개 샘플(무비번 직열람) — 2026-12-31 ──
+     실존 인물 정보 0건인 가상 명반 샘플 전용. pub===true + alg 표식 + 그림 평문 3가지를
+     모두 갖췄을 때만 잠금 화면을 건너뛴다. 실제 의뢰인 봉투(AES-GCM)는 pub 표식이 없어
+     언제나 기존 4자리 코드 잠금(renderLock)으로 간다. */
+  function isPublicEnvelope(d) {
+    return !!(d && d.v === 1 && d.pub === true && d.alg === 'PLAIN-PUBLIC-SAMPLE' &&
+      Array.isArray(d.pages) && d.pages.length > 0 &&
+      d.pages.every(function (p) {
+        return !!(p && typeof p.img === 'string' && p.img.indexOf('data:image/') === 0 &&
+          typeof p.w === 'number' && typeof p.h === 'number');
+      }));
+  }
+
+  async function renderPublic(d) {
+    state.isPublic = true;
+    state.label = '';
+    document.title = '두수재 · 샘플 결과지';
+    await renderReport({ label: '', pages: d.pages, public_sample: true });
+  }
+
   async function boot() {
     var token = '';
     try { token = new URLSearchParams(window.location.search).get('id') || ''; } catch (e) { token = ''; }
@@ -763,6 +793,7 @@ body.lb-open{overflow:hidden}
     if (!res.ok) { renderOffline(); return; }
     var d = null;
     try { d = await res.json(); } catch (e) { d = null; }
+    if (isPublicEnvelope(d)) { await renderPublic(d); return; }
     if (!validEnv(d)) { renderInvalid(); return; }
     state.env = d;
     renderLock();
@@ -849,6 +880,8 @@ body.lb-open{overflow:hidden}
     state.label = typeof payload.label === 'string' ? payload.label : '';
     var pages = payload.pages;
     var n = pages.length;
+    var isPublic = state.isPublic === true || payload.public_sample === true;
+    window.__DS.public = isPublic;
 
     var digests = [];
     for (var i = 0; i < n; i++) {
@@ -868,7 +901,7 @@ body.lb-open{overflow:hidden}
       typeof payload.followup_answer.answer === 'string' && payload.followup_answer.answer.trim())
       ? payload.followup_answer : null;
     var fuHtml = '';
-    if (payload.allow_followup === true) {
+    if (!isPublic && payload.allow_followup === true) {
       fuHtml += '' +
         '<section class="followup" id="followup" aria-label="추가 질문">' +
           '<p class="fu-guide">리포트를 읽고 궁금한 점이나 문의 사항이 있으면 적어 주세요. (1회)</p>' +
@@ -883,7 +916,7 @@ body.lb-open{overflow:hidden}
           '</div>' +
         '</section>';
     }
-    if (fuAns) {
+    if (!isPublic && fuAns) {
       var fuQ = (typeof fuAns.question === 'string' && fuAns.question.trim()) ? String(fuAns.question) : '';
       fuHtml += '' +
         '<section class="fu-answer" id="fuAnswer" aria-label="추가 질문 답변">' +
@@ -893,30 +926,43 @@ body.lb-open{overflow:hidden}
           '<p class="fu-a-text">' + esc(String(fuAns.answer)) + '</p>' +
         '</section>';
     }
+    var heroEyebrow = isPublic ? '두수재 · 샘플 결과지' : '두수재 · 결과지';
+    var heroLead = isPublic
+      ? '실제 의뢰인 결과지와 같은 구성으로 만든 예시입니다.<br>그림을 누르면 크게 보실 수 있습니다.'
+      : '그림을 누르면 크게 보실 수 있습니다.<br>좌우로 넘기며 보셔도 됩니다.';
+    var fbHtml = '';
+    if (!isPublic) {
+      fbHtml = '' +
+        '<section class="feedback" id="feedback">' +
+          '<p class="eyebrow">결과지 확인</p>' +
+          '<h2 class="fb-title">읽어 보시고,<br>한 번만 눌러 주세요</h2>' +
+          '<p class="lead">오늘 결과지가 실제와 얼마나 맞았나요?</p>' +
+          '<div class="ox" id="oxRow" role="group" aria-label="결과지 평가">' +
+            '<button type="button" class="ox-btn" data-rate="O" aria-label="맞음, O"><span class="ox-mark">O</span><span class="ox-sub">맞음</span></button>' +
+            '<button type="button" class="ox-btn" data-rate="\u25B3" aria-label="반만 맞음"><span class="ox-mark">\u25B3</span><span class="ox-sub">반만</span></button>' +
+            '<button type="button" class="ox-btn" data-rate="X" aria-label="맞지 않음, X"><span class="ox-mark">X</span><span class="ox-sub">아님</span></button>' +
+          '</div>' +
+          '<p class="ox-err" id="fbErr" role="alert"></p>' +
+          '<div class="ox-done" id="fbDone" hidden>' +
+            '<p class="ox-done-title">감사합니다.</p>' +
+            '<p class="ox-done-lead">한 줄 메모를 더 남기시려면<br>결과지 확인 화면으로 이어 주세요.</p>' +
+            '<a class="ox-link" href="' + REVIEW_URL + '">한 줄 메모 남기기 <span class="arrow" aria-hidden="true">→</span></a>' +
+          '</div>' +
+          '<p class="ox-foot">누르면 답이 바로 보내집니다. · <a href="' + REVIEW_URL + '">결과지 확인 화면 열기</a></p>' +
+        '</section>';
+    }
+    var sampleFoot = isPublic
+      ? '<p class="sample-foot">샘플 예시 · 가상 명반 · 실제 의뢰인 정보 0건<br>실제 의뢰인 결과지는 신청하신 분의 생년월일 네 자리로 잠겨 있습니다.</p>'
+      : '';
     app.innerHTML = '' +
       '<section class="hero rep-hero">' +
-        '<p class="eyebrow">두수재 · 결과지</p>' +
+        '<p class="eyebrow">' + heroEyebrow + '</p>' +
         '<h1>결과지, ' + esc(nWord) + '장</h1>' +
-        '<p class="lead">그림을 누르면 크게 보실 수 있습니다.<br>좌우로 넘기며 보셔도 됩니다.</p>' +
+        '<p class="lead">' + heroLead + '</p>' +
       '</section>' +
       '<ol class="pages" id="pages"></ol>' +
-      '<section class="feedback" id="feedback">' +
-        '<p class="eyebrow">결과지 확인</p>' +
-        '<h2 class="fb-title">읽어 보시고,<br>한 번만 눌러 주세요</h2>' +
-        '<p class="lead">오늘 결과지가 실제와 얼마나 맞았나요?</p>' +
-        '<div class="ox" id="oxRow" role="group" aria-label="결과지 평가">' +
-          '<button type="button" class="ox-btn" data-rate="O" aria-label="맞음, O"><span class="ox-mark">O</span><span class="ox-sub">맞음</span></button>' +
-          '<button type="button" class="ox-btn" data-rate="\u25B3" aria-label="반만 맞음"><span class="ox-mark">\u25B3</span><span class="ox-sub">반만</span></button>' +
-          '<button type="button" class="ox-btn" data-rate="X" aria-label="맞지 않음, X"><span class="ox-mark">X</span><span class="ox-sub">아님</span></button>' +
-        '</div>' +
-        '<p class="ox-err" id="fbErr" role="alert"></p>' +
-        '<div class="ox-done" id="fbDone" hidden>' +
-          '<p class="ox-done-title">감사합니다.</p>' +
-          '<p class="ox-done-lead">한 줄 메모를 더 남기시려면<br>결과지 확인 화면으로 이어 주세요.</p>' +
-          '<a class="ox-link" href="' + REVIEW_URL + '">한 줄 메모 남기기 <span class="arrow" aria-hidden="true">→</span></a>' +
-        '</div>' +
-        '<p class="ox-foot">누르면 답이 바로 보내집니다. · <a href="' + REVIEW_URL + '">결과지 확인 화면 열기</a></p>' +
-      '</section>' +
+      sampleFoot +
+      fbHtml +
       fuHtml;
 
     var list = document.getElementById('pages');
