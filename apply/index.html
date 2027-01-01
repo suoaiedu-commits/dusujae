@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5EFE4">
+<meta name="color-scheme" content="light">
+<meta name="description" content="두수재(斗數齋) 자미두수 정밀 상담 신청서">
+<title>두수재 상담 신청 · 주 5명</title>
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5EFE4;
+  --ink:#1F1B18;
+  --ink-2:#5B5248;
+  --ink-3:#7B6F60;
+  --seal:#8C2D25;
+  --seal-deep:#74231C;
+  --card:#FCF9F2;
+  --field:#FFFDF8;
+  --line:#D8CEBC;
+  --err:#A3271C;
+  --serif:'Noto Serif KR','Nanum Myeongjo','Apple SD Gothic Neo',serif;
+  --sans:'Noto Sans KR','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;letter-spacing:-.01em;word-break:keep-all;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;-webkit-tap-highlight-color:rgba(140,45,37,.12)}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27180%27%20height%3D%27180%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.85%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200.20%20%200%200%200%200%200.14%20%200%200%200%200%200.08%20%200%200%200%200.05%200%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27%2F%3E%3C%2Fsvg%3E");background-size:180px 180px;opacity:.55}
+[hidden]{display:none !important}
+a{color:var(--seal);text-decoration:underline;text-decoration-color:rgba(140,45,37,.35);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--seal)}
+:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+::selection{background:var(--seal);color:#FCF9F2}
+
+.page{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:14px 18px 64px}
+.masthead{margin:0 0 16px}
+.banner{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+
+.intro{margin:0}
+.doc-title{margin:0 0 10px;font-family:var(--serif);font-weight:700;font-size:clamp(21px,5.9vw,28px);line-height:1.32;letter-spacing:-.02em;color:var(--ink)}
+.lede{margin:0;color:var(--ink);font-size:15.5px;line-height:1.7}
+.flow{margin:4px 0 0;color:var(--ink-2);font-size:14px;line-height:1.65}
+.note{margin:9px 0 0;color:var(--ink-2);font-size:13.5px;line-height:1.6}
+.info-box{margin:14px 0 0;padding:13px 14px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.contact{margin:0 0 10px;font-size:13.5px;line-height:1.55;color:var(--ink-2);overflow-wrap:anywhere}
+.sample{display:block;text-decoration:none;border-top:1px dashed var(--line);padding-top:10px}
+.sample-label{display:block;font-family:var(--serif);font-weight:600;font-size:14.5px;line-height:1.5;color:var(--seal);letter-spacing:-.01em}
+.sample-url{display:block;margin-top:2px;font-size:12px;line-height:1.5;color:var(--ink-3);overflow-wrap:anywhere}
+.sample:hover .sample-label{text-decoration:underline;text-underline-offset:3px}
+
+.hair{height:1px;background:linear-gradient(90deg,rgba(216,206,188,0),var(--line) 10%,var(--line) 90%,rgba(216,206,188,0));margin:22px 0 16px}
+
+.q-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.q{position:relative;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 14px;transition:border-color .15s,box-shadow .15s}
+.q-head{display:flex;align-items:flex-start;gap:8px}
+.q-title{flex:1;margin:0;font-family:var(--serif);font-weight:600;font-size:17.5px;line-height:1.45;letter-spacing:-.01em;color:var(--ink);overflow-wrap:anywhere}
+.q-num{display:inline-flex;align-items:center;justify-content:center;min-width:23px;height:23px;margin-right:4px;padding:0 4px;border:1px solid var(--seal);border-radius:999px;color:var(--seal);font-family:var(--serif);font-weight:700;font-size:12.5px;line-height:1;vertical-align:2px;letter-spacing:0}
+.q-badge{flex:none;margin-top:3px;padding:4px 7px;border-radius:4px;border:1px solid var(--line);font-size:11px;font-weight:500;line-height:1.2;letter-spacing:0;white-space:nowrap}
+.q-badge.req{color:var(--seal);border-color:rgba(140,45,37,.3);background:#F8EDE7}
+.q-badge.opt{color:var(--ink-3);background:#F1E9DB}
+.q-desc{margin:8px 0 0;color:var(--ink-2);font-size:14px;line-height:1.68;overflow-wrap:anywhere}
+.q-desc.long{font-size:13.5px;line-height:1.72}
+.q-field{margin-top:13px}
+.q-opts{display:flex;flex-direction:column;gap:8px;margin-top:13px}
+
+.opt{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 13px;border:1px solid var(--line);border-radius:8px;background:var(--field);cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;-webkit-user-select:none;user-select:none}
+.opt:hover{border-color:#B9AB92}
+.opt input{position:absolute;width:1px;height:1px;margin:0;padding:0;opacity:0;pointer-events:none}
+.opt:has(input:focus-visible){outline:2px solid var(--seal);outline-offset:2px}
+.opt-mark{position:relative;flex:none;width:22px;height:22px;border:1.5px solid #C3B49B;border-radius:50%;background:#FFFDF8;transition:background .15s,border-color .15s}
+.opt-check .opt-mark{border-radius:4px}
+.opt-mark::after{content:"";position:absolute;left:50%;top:46%;width:5px;height:10px;border:solid #FCF9F2;border-width:0 2px 2px 0;transform:translate(-50%,-55%) rotate(42deg) scale(.4);opacity:0;transition:opacity .12s,transform .12s}
+.opt.is-checked,.opt:has(input:checked){border-color:var(--seal);background:#FBF2EC;box-shadow:inset 0 0 0 1px var(--seal)}
+.opt.is-checked .opt-mark,.opt:has(input:checked) .opt-mark{border-color:var(--seal);background:var(--seal)}
+.opt.is-checked .opt-mark::after,.opt:has(input:checked) .opt-mark::after{opacity:1;transform:translate(-50%,-58%) rotate(42deg) scale(1)}
+.opt-text{flex:1;min-width:0;font-size:15.5px;line-height:1.55;color:var(--ink);letter-spacing:-.01em;overflow-wrap:anywhere}
+.opt-name{font-weight:700}
+.opt-price{display:block;margin-top:2px;font-size:14px;font-weight:600;line-height:1.5;color:var(--seal);letter-spacing:-.01em}
+
+.txt{display:block;width:100%;min-height:52px;padding:13px 14px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);font-family:var(--sans);font-size:16px;font-weight:500;line-height:1.5;letter-spacing:-.01em;appearance:none;-webkit-appearance:none}
+.txt:focus{outline:none;border-color:var(--seal);box-shadow:0 0 0 3px rgba(140,45,37,.13)}
+textarea.txt{min-height:118px;padding:12px 14px;line-height:1.65;resize:vertical}
+.q.has-error{border-color:rgba(163,39,28,.55);box-shadow:inset 0 0 0 1px rgba(163,39,28,.22)}
+.q.has-error .txt{border-color:#B8453A}
+.q.has-error .opt{border-color:#C4786E}
+.q-err{display:none;margin:9px 0 0;color:var(--err);font-size:13.5px;font-weight:500;line-height:1.5}
+.q.has-error .q-err{display:block}
+
+.submit-zone{margin-top:22px}
+.form-summary{display:none;margin:0 0 12px;padding:11px 14px;border:1px solid rgba(140,45,37,.35);border-radius:8px;background:#F8EDE7;color:var(--seal);font-size:14px;font-weight:500;line-height:1.55}
+.form-summary.is-on{display:block}
+.btn-submit{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;padding:16px 18px;border:1px solid var(--seal);border-radius:8px;background:var(--seal);color:#FBF6EC;font-family:var(--serif);font-size:17.5px;font-weight:700;letter-spacing:.02em;line-height:1.2;cursor:pointer;transition:background .15s}
+.btn-submit:hover{background:var(--seal-deep)}
+.btn-submit:active{transform:translateY(1px)}
+.btn-submit[disabled]{opacity:.7;cursor:default;transform:none}
+.btn-arrow{font-family:var(--sans);font-size:16px;font-weight:400;line-height:1;transform:translateY(-1px)}
+
+.done{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:30px 20px 24px;text-align:center;outline:none}
+.done-mark{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;margin-bottom:14px;border-radius:50%;background:var(--seal);color:#FCF9F2;font-size:22px;font-weight:700;line-height:1}
+.done-eyebrow{margin:0 0 6px;color:var(--seal);font-family:var(--serif);font-size:13.5px;font-weight:600;letter-spacing:.05em}
+.done-title{margin:0;font-family:var(--serif);font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.35}
+.done-lead{margin:10px 0 0;color:var(--ink-2);font-size:15px;line-height:1.65}
+.done-products{list-style:none;margin:18px 0 0;padding:15px 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:left;display:flex;flex-direction:column;gap:5px}
+.done-products li{font-size:14.5px;line-height:1.6;color:var(--ink)}
+.done-small{margin:10px 0 0;color:var(--ink-2);font-size:13px;line-height:1.65;overflow-wrap:anywhere;text-align:left}
+.done-small.first{margin-top:14px}
+
+.foot{margin-top:24px;text-align:center;color:var(--ink-3);font-size:12px;letter-spacing:.02em}
+
+@media (min-width:600px){
+  .page{padding:36px 0 88px}
+  .masthead{margin-bottom:22px}
+  .q{padding:20px 18px}
+  .doc-title{margin-bottom:12px}
+  .done{padding:38px 28px 30px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <img class="banner" src="./header.png" width="1600" height="400" alt="두수재 상담 신청 · 주 5명">
+  </header>
+
+  <main id="formView">
+    <section class="intro" aria-labelledby="pageTitle">
+      <h1 class="doc-title" id="pageTitle">두수재 상담 신청 · 주 5명</h1>
+      <p class="lede">두수재(斗數齋) 정밀 상담 신청서입니다.</p>
+      <p class="flow">신청 → 시각 확인 → 입금 → 고르신 곳(카톡·이메일)으로 발송 (09~21시 · 2~3시간 이내)</p>
+      <p class="note">태어난 시각 확인이 안 되면 입금을 받지 않습니다.</p>
+      <div class="info-box">
+        <p class="contact">문의: <a href="https://open.kakao.com/me/dusujae" target="_blank" rel="noopener">https://open.kakao.com/me/dusujae</a></p>
+        <a class="sample" href="https://suoaiedu-commits.github.io/dusujae/r/?id=8Go2Y2mVLEEcBltzZZV7VEDZ" target="_blank" rel="noopener">
+          <span class="sample-label">▼ 샘플 결과지 미리보기 (누르면 바로 열림 · 가상 명반)</span>
+          <span class="sample-url">https://suoaiedu-commits.github.io/dusujae/r/?id=8Go2Y2mVLEEcBltzZZV7VEDZ</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="hair" aria-hidden="true"></div>
+
+    <form id="applyForm" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdSnVLd2rDUfYKRTw6s9X1TwlN1B5HipHMVaZHB3_iQKLmDfw/formResponse" novalidate>
+      <input type="hidden" name="fvv" value="1">
+      <input type="hidden" name="partialResponse" value="[null,null,&quot;841963466089940707&quot;]">
+      <input type="hidden" name="pageHistory" value="0">
+      <input type="hidden" name="fbzx" value="841963466089940707">
+      <input type="hidden" name="submissionTimestamp" value="-1">
+
+      <ol class="q-list">
+<li class="q" id="q1" data-qid="q1" data-type="text" data-required="1" data-entry="1833236445" data-kind="email">
+  <div class="q-head">
+    <h2 class="q-title" id="q1-title"><span class="q-num">1</span> 결과지를 받으실 이메일 주소</h2>
+    <span class="q-badge req">필수</span>
+  </div>
+  <p class="q-desc" id="q1-desc">이 주소로 이미지 4장을 보내 드립니다.</p>
+  <div class="q-field">
+    <input class="txt" id="q1-input" name="entry.1833236445" type="email" inputmode="email" autocomplete="email" required aria-labelledby="q1-title" aria-describedby="q1-desc q1-err">
+  </div>
+  <p class="q-err" id="q1-err" role="alert"></p>
+</li>
+<li class="q" id="q2" data-qid="q2" data-type="text" data-required="1" data-entry="1914984628">
+  <div class="q-head">
+    <h2 class="q-title" id="q2-title"><span class="q-num">2</span> 휴대전화 번호</h2>
+    <span class="q-badge req">필수</span>
+  </div>
+  <p class="q-desc" id="q2-desc">결과지 링크 발송 및 태어난 시각 확인 연락용입니다. (예: 010-1234-5678 · 하이픈(-) 없이 적으셔도 됩니다)</p>
+  <div class="q-field">
+    <input class="txt" id="q2-input" name="entry.1914984628" type="tel" inputmode="tel" autocomplete="tel" required aria-labelledby="q2-title" aria-describedby="q2-desc q2-err">
+  </div>
+  <p class="q-err" id="q2-err" role="alert"></p>
+</li>
+<li class="q" id="q3" data-qid="q3" data-type="radio" data-required="1" data-entry="2135809246">
+  <div class="q-head">
+    <h2 class="q-title" id="q3-title"><span class="q-num">3</span> 결과지 받으실 방법</h2>
+    <span class="q-badge req">필수</span>
+  </div>
+  <p class="q-desc" id="q3-desc">이메일과 카카오톡 중 편하신 곳을 골라 주세요.</p>
+  <div class="q-opts" role="radiogroup" aria-labelledby="q3-title">
+    <label class="opt">
+      <input type="radio" name="entry.2135809246" value="카카오톡 1:1 방으로 받기" required>
+      <span class="opt-mark" aria-hidden="true"></span>
+      <span class="opt-text">카카오톡 1:1 방으로 받기</span>
+    </label>
+    <label class="opt">
+      <input type="radio" name="entry.2135809246" value="이메일로 받기" required>
+      <span class="opt-mark" aria-hidden="true"></span>
+      <span class="opt-text">이메일로 받기</span>
+    </label>
+    <label class="opt">
+      <input type="radio" name="entry.2135809246" value="둘 다 받기 (카카오톡 + 이메일)" required>
+      <span class="opt-mark" aria-hidden="true"></span>
+      <span class="opt-text">둘 다 받기 (카카오톡 + 이메일)</span>
+    </label>
+  </div>
+  <p class="q-err" id="q3-err" role="alert"></p>
+</li>
+<li class="q" id="q4" data-qid="q4" data-type="text" data-required="1" data-entry="24293106">
+  <div class="q-head">
+    <h2 class="q-title" id="q4-title"><span class="q-num">4</span> 결과지에 부를 호칭</h2>
+    <span class="q-badge req">필수</span>
+  </div>
+  <p class="q-desc" id="q4-desc">닉네임이나 이니셜이면 됩니다. 적어 주신 호칭이 결과지에 그대로 인쇄됩니다.</p>
+  <div class="q-field">
+    <input class="txt" id="q4-input" name="entry.24293106" type="text" autocomplete="nickname" required aria-labelledby="q4-title" aria-describedby="q4-desc q4-err">
+  </div>
+  <p class="q-err" id="q4-err" role="alert"></p>
+</li>
+<li class="q" id="q5" data-qid="q5" data-type="radio" data-required="1" data-entry="200899976">
+  <div class="q-head">
+    <h2 class="q-title" id="q5-title"><span class="q-num">5</span> 양력 / 음력 구분</h2>
+    <span class="q-badge req">필수</span>
+  </div>
+  <div class="q-opts" role="radiogroup" aria-labelledby="q5-title">
+    <label class="opt">
+      <input type="radio" name="entry.200899976" value="양력" required>
+      <span class="opt-mark" aria-hidden="true"></span>
+      <span class="opt-text">양력</span>
+    </label>
+    <label class="opt">
+      <input type="radio" name="entry.200899976" value="음력" required>
+      <span class="opt-mark" aria-hidden="true"></span>
+      <span class="opt-text">음력</span>
+    </label>
+  </div>
+  <p class="q-err" id="q5-err" role="alert"></p>
+</li>
+<li class="q" id="q6" data-qid="q6" data-type="text" data-required="1" data-entry="1675297330">
+  <div class="q-head">
+    <h2 class="q-title" id="q6-title"><span class="q-num">6</span> 생년월일</h2>
+    <span class="q-badge req">필수</span>
+  </div>
+  <p class="q-desc" id="q6-desc">예) 20261222 (숫자 8자리만). 5번에서 고르신 달력 기준으로 적어 주세요.</p>
+  <div class="q-field">
+    <input class="txt" id="q6-input" name="entry.1675297330" type="text" inputmode="numeric" required aria-labelledby="q6-title" aria-describedby="q6-desc q6-err">
+  </div>
+  <p class="q-err" id="q6-err" role="alert"></p>
+</li>
+<li class="q" id="q7" data-qid="q7" data-type="text" data-required="1" data-entry="38795021">
+  <div class="q-head">
+    <h2 class="q-title" id="q7-title"><span class="q-num">7</span> 태어난 시각</h2>
+    <span class="q-badge req">필수</span>
+  </div>
+  <p class="q-desc" id="q7-desc">예) 오전 9시 30분</p>
+  <div class="q-field">
+    <input class="txt" id="q7-input" name="entry.38795021" type="text" required aria-labelledby="q7-title" aria-describedby="q7-desc q7-err">
+  </div>
+  <p class="q-err" id="q7-err" role="alert"></p>
+</li>
+<li class="q" id="q8" data-qid="q8" data-type="text" data-required="1" data-entry="703393560">
+  <div class="q-head">
+    <h2 class="q-title" id="q8-title"><span class="q-num">8</span> 태어난 도시</h2>
+    <span class="q-badge req">필수</span>
+  </div>
+  <p class="q-desc" id="q8-desc">예) 서울, 인천, 부산. 해외 출생이면 국가와 도시를 함께 적어 주세요.</p>
+  <div class="q-field">
+    <input class="txt" id="q8-input" name="entry.703393560" type="text" autocomplete="address-level2" required aria-labelledby="q8-title" aria-describedby="q8-desc q8-err">
+  </div>
+  <p class="q-err" id="q8-err" role="alert"></p>
+</li>
+<li class="q" id="q9" data-qid="q9" data-type="radio" data-required="1" data-entry="533807512">
+  <div class="q-head">
+    <h2 class="q-title" id="q9-title"><span class="q-num">9</span> 성별</h2>
+    <span class="q-badge req">필수</span>
+  </div>
+  <div class="q-opts" role="radiogroup" aria-labelledby="q9-title">
+    <label class="opt">
+      <input type="radio" name="entry.533807512" value="여성" required>
+      <span class="opt-mark" aria-hidden="true"></span>
+      <span class="opt-text">여성</span>
+    </label>
+    <label class="opt">
+      <input type="radio" name="entry.533807512" value="남성" required>
+      <span class="opt-mark" aria-hidden="true"></span>
+      <span class="opt-text">남성</span>
+    </label>
+  </div>
+  <p class="q-err" id="q9-err" role="alert"></p>
+</li>
+<li class="q" id="q10" data-qid="q10" data-type="para" data-required="0" data-entry="678075989">
+  <div class="q-head">
+    <h2 class="q-title" id="q10-title"><span class="q-num">10</span> 최근 3년 안에 겪은 큰 일 3가지</h2>
+    <span class="q-badge opt">선택</span>
+  </div>
+  <p class="q-desc" id="q10-desc">아는 만큼만 적어 주세요. 출생 시각이 두 시진 경계에 걸렸을 때 단서가 됩니다.</p>
+  <div class="q-field">
+    <textarea class="txt" id="q10-input" name="entry.678075989" rows="4" aria-labelledby="q10-title" aria-describedby="q10-desc q10-err"></textarea>
+  </div>
+  <p class="q-err" id="q10-err" role="alert"></p>
+</li>
+<li class="q" id="q11" data-qid="q11" data-type="radio" data-required="1" data-entry="276230417">
+  <div class="q-head">
+    <h2 class="q-title" id="q11-title"><span class="q-num">11</span> 현재 하시는 일</h2>
+    <span class="q-badge req">필수</span>
+  </div>
+  <p class="q-desc" id="q11-desc">결과지를 실제 생활에 맞게 풀어 드리기 위해 받습니다.</p>
+  <div class="q-opts" role="radiogroup" aria-labelledby="q11-title">
+    <label class="opt">
+      <input type="radio" name="entry.276230417" value="직장인" required>
+      <span class="opt-mark" aria-hidden="true"></span>
+      <span class="opt-text">직장인</span>
+    </label>
+    <label class="opt">
+      <input type="radio" name="entry.276230417" value="자영업 · 프리랜서" required>
+      <span class="opt-mark" aria-hidden="true"></span>
+      <span class="opt-text">자영업 · 프리랜서</span>
+    </label>
+    <label class="opt">
+      <input type="radio" name="entry.276230417" value="전업주부" required>
+      <span class="opt-mark" aria-hidden="true"></span>
+      <span class="opt-text">전업주부</span>
+    </label>
+    <label class="opt">
+      <input type="radio" name="entry.276230417" value="학생" required>
+      <span class="opt-mark" aria-hidden="true"></span>
+      <span class="opt-text">학생</span>
+    </label>
+    <label class="opt">
+      <input type="radio" name="entry.276230417" value="구직 · 휴직 · 은퇴" required>
+      <span class="opt-mark" aria-hidden="true"></span>
+      <span class="opt-text">구직 · 휴직 · 은퇴</span>
+    </label>
+    <label class="opt">
+      <input type="radio" name="entry.276230417" value="기타" required>
+      <span class="opt-mark" aria-hidden="true"></span>
+      <span class="opt-text">기타</span>
+    </label>
+  </div>
+  <p class="q-err" id="q11-err" role="alert"></p>
+</li>
+<li class="q" id="q12" data-qid="q12" data-type="para" data-required="1" data-entry="131437447">
+  <div class="q-head">
+    <h2 class="q-title" id="q12-title"><span class="q-num">12</span> 지금 가장 궁금한 고민 1가지</h2>
+    <span class="q-badge req">필수</span>
+  </div>
+  <p class="q-desc" id="q12-desc">리포트에서 이 고민 하나를 집중해서 풉니다. 한 가지로 좁혀서 적어 주세요.</p>
+  <div class="q-field">
+    <textarea class="txt" id="q12-input" name="entry.131437447" rows="4" required aria-labelledby="q12-title" aria-describedby="q12-desc q12-err"></textarea>
+  </div>
+  <p class="q-err" id="q12-err" role="alert"></p>
+</li>
+<li class="q" id="q13" data-qid="q13" data-type="radio" data-required="1" data-entry="222603216">
+  <div class="q-head">
+    <h2 class="q-title" id="q13-title"><span class="q-num">13</span> 원하시는 상담을 골라 주세요</h2>
+    <span class="q-badge req">필수</span>
+  </div>
+  <p class="q-desc long" id="q13-desc">※ 두 사람 궁합은 두 분 모두 태어난 시각이 확인돼야 진행됩니다. 첫 파일럿 5명 마감 시 정상가로 전환되며, 89,000원 종합 풀이서는 순서 안내 후 결제합니다. 태어난 시각을 먼저 무료로 확인하고 싶으시면 무료 O/X 신청 폼을 이용해 주세요.</p>
+  <div class="q-opts" role="radiogroup" aria-labelledby="q13-title">
+    <label class="opt">
+      <input type="radio" name="entry.222603216" value="고민 1개 딱 정리 · 질문 1개 결론 (이미지 1~2장) — 파일럿 9,900원 (정상가 14,900원)" required>
+      <span class="opt-mark" aria-hidden="true"></span>
+      <span class="opt-text"><strong class="opt-name">고민 1개 딱 정리</strong> · 질문 1개 결론 (이미지 1~2장) — <span class="opt-price">파일럿 9,900원 (정상가 14,900원)</span></span>
+    </label>
+    <label class="opt">
+      <input type="radio" name="entry.222603216" value="향후 10년 흐름표 · 10년+1년 월별 달력 (명반 1장+풀이 4장) — 파일럿 24,900원 (정상가 29,000원)" required>
+      <span class="opt-mark" aria-hidden="true"></span>
+      <span class="opt-text"><strong class="opt-name">향후 10년 흐름표</strong> · 10년+1년 월별 달력 (명반 1장+풀이 4장) — <span class="opt-price">파일럿 24,900원 (정상가 29,000원)</span></span>
+    </label>
+    <label class="opt">
+      <input type="radio" name="entry.222603216" value="두 사람 궁합 · 부부·연애·동업·자녀 (두 사람 명반+비교) — 파일럿 29,000원 (정상가 39,000원)" required>
+      <span class="opt-mark" aria-hidden="true"></span>
+      <span class="opt-text"><strong class="opt-name">두 사람 궁합</strong> · 부부·연애·동업·자녀 (두 사람 명반+비교) — <span class="opt-price">파일럿 29,000원 (정상가 39,000원)</span></span>
+    </label>
+    <label class="opt">
+      <input type="radio" name="entry.222603216" value="평생 종합 풀이서 · 초·중·말년 전체+질문 3개 (PDF 10~15장 · 월 8명 대기) — 89,000원" required>
+      <span class="opt-mark" aria-hidden="true"></span>
+      <span class="opt-text"><strong class="opt-name">평생 종합 풀이서</strong> · 초·중·말년 전체+질문 3개 (PDF 10~15장 · 월 8명 대기) — <span class="opt-price">89,000원</span></span>
+    </label>
+  </div>
+  <p class="q-err" id="q13-err" role="alert"></p>
+</li>
+<li class="q" id="q14" data-qid="q14" data-type="text" data-required="0" data-entry="1465102144">
+  <div class="q-head">
+    <h2 class="q-title" id="q14-title"><span class="q-num">14</span> 재방문·소개 여부 또는 이전 상담 호칭</h2>
+    <span class="q-badge opt">선택</span>
+  </div>
+  <p class="q-desc" id="q14-desc">이전에 상담을 받으셨거나 소개로 오신 경우에만 적어 주세요.</p>
+  <div class="q-field">
+    <input class="txt" id="q14-input" name="entry.1465102144" type="text" aria-labelledby="q14-title" aria-describedby="q14-desc q14-err">
+  </div>
+  <p class="q-err" id="q14-err" role="alert"></p>
+</li>
+<li class="q" id="q15" data-qid="q15" data-type="text" data-required="1" data-entry="1201772165">
+  <div class="q-head">
+    <h2 class="q-title" id="q15-title"><span class="q-num">15</span> 입금자명</h2>
+    <span class="q-badge req">필수</span>
+  </div>
+  <p class="q-desc" id="q15-desc">계좌이체 화면에 표시되는 이름을 적어 주세요. 다르면 입금 확인이 늦어집니다.</p>
+  <div class="q-field">
+    <input class="txt" id="q15-input" name="entry.1201772165" type="text" required aria-labelledby="q15-title" aria-describedby="q15-desc q15-err">
+  </div>
+  <p class="q-err" id="q15-err" role="alert"></p>
+</li>
+<li class="q" id="q16" data-qid="q16" data-type="check" data-required="1" data-entry="415947915">
+  <div class="q-head">
+    <h2 class="q-title" id="q16-title"><span class="q-num">16</span> 상담 및 환불 기준 동의 (전자문서)</h2>
+    <span class="q-badge req">필수</span>
+  </div>
+  <p class="q-desc long" id="q16-desc">신청자가 적은 생년월일·시각을 기준으로 주문에 따라 개별 제작되는 맞춤 결과지입니다. 태어난 시각 확인이 끝난 뒤에만 입금을 안내하며, 확인이 불가하거나 보류되면 결제를 받지 않습니다.<br>입금 확인 뒤 &#x27;제작 시작 안내&#x27;(카톡·문자)를 보낸 시점을 제작 시작으로 봅니다. 그 전에는 언제든 전액 환불받을 수 있고, 발송 후에는 개별 맞춤 제작이라 청약철회가 제한됩니다. 본인 오기입·확인되지 않은 정보로 인한 차이·단순 변심은 환불 사유가 되지 않습니다.<br>명반 좌표·연도 등 사실이 틀렸거나 안내한 내용과 다르면 결과지를 받은 날부터 3개월 안(안 날부터 30일 안)에 정정본 무료 재발급 또는 전액 환불합니다.<br>위 내용을 확인했고 전자문서로 동의합니다. (「전자상거래법」 제17조제2항제6호·같은 법 시행령 제21조)</p>
+  <div class="q-opts" role="group" aria-labelledby="q16-title">
+    <label class="opt opt-check">
+      <input type="checkbox" name="entry.415947915" value="동의합니다" required>
+      <span class="opt-mark" aria-hidden="true"></span>
+      <span class="opt-text">동의합니다</span>
+    </label>
+  </div>
+  <p class="q-err" id="q16-err" role="alert"></p>
+</li>
+<li class="q" id="q17" data-qid="q17" data-type="check" data-required="1" data-entry="2008033089">
+  <div class="q-head">
+    <h2 class="q-title" id="q17-title"><span class="q-num">17</span> 주 5명 한정 · 순서 발송 동의</h2>
+    <span class="q-badge req">필수</span>
+  </div>
+  <p class="q-desc" id="q17-desc">주 5명만 받으며, 마감 시 다음 주부터 순서대로 보내 드립니다.</p>
+  <div class="q-opts" role="group" aria-labelledby="q17-title">
+    <label class="opt opt-check">
+      <input type="checkbox" name="entry.2008033089" value="동의합니다" required>
+      <span class="opt-mark" aria-hidden="true"></span>
+      <span class="opt-text">동의합니다</span>
+    </label>
+  </div>
+  <p class="q-err" id="q17-err" role="alert"></p>
+</li>
+<li class="q" id="q18" data-qid="q18" data-type="check" data-required="1" data-entry="305984853">
+  <div class="q-head">
+    <h2 class="q-title" id="q18-title"><span class="q-num">18</span> 개인정보 이용 동의</h2>
+    <span class="q-badge req">필수</span>
+  </div>
+  <p class="q-desc long" id="q18-desc">이메일·호칭·생년월일시·성별·휴대전화 번호 등 신청 정보는 상담·결과지 링크 발송·확인 연락·재방문 확인에만 쓰며, 요청 시 바로 삭제합니다(단, 삭제 후에는 이전 풀이와 이어 보기 및 할인이 어렵습니다).</p>
+  <div class="q-opts" role="group" aria-labelledby="q18-title">
+    <label class="opt opt-check">
+      <input type="checkbox" name="entry.305984853" value="동의합니다" required>
+      <span class="opt-mark" aria-hidden="true"></span>
+      <span class="opt-text">동의합니다</span>
+    </label>
+  </div>
+  <p class="q-err" id="q18-err" role="alert"></p>
+</li>
+<li class="q" id="q19" data-qid="q19" data-type="text" data-required="0" data-entry="2033602357">
+  <div class="q-head">
+    <h2 class="q-title" id="q19-title"><span class="q-num">19</span> 오픈카톡 닉네임 (1:1 방 구별용)</h2>
+    <span class="q-badge opt">선택</span>
+  </div>
+  <p class="q-desc" id="q19-desc">결과지를 카카오톡 1:1 방으로 보낼 때 구별하는 데만 씁니다. 오픈카톡에서 보이는 프로필 이름을 적어 주세요.</p>
+  <div class="q-field">
+    <input class="txt" id="q19-input" name="entry.2033602357" type="text" aria-labelledby="q19-title" aria-describedby="q19-desc q19-err">
+  </div>
+  <p class="q-err" id="q19-err" role="alert"></p>
+</li>
+      </ol>
+
+      <div class="submit-zone">
+        <p class="form-summary" id="formSummary" role="alert"></p>
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <span class="btn-label">신청서 보내기</span><span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <main id="doneView" hidden tabindex="-1">
+    <section class="done" role="status" aria-live="polite" aria-labelledby="doneTitle">
+      <div class="done-mark" aria-hidden="true">✓</div>
+      <p class="done-eyebrow">두수재(斗數齋) 상담 신청</p>
+      <h1 class="done-title" id="doneTitle">신청 감사합니다.</h1>
+      <p class="done-lead">태어난 시각 확인 후 입금 계좌를 안내해 드립니다. (미확인 시 진행 불가)</p>
+      <ul class="done-products">
+        <li>· 고민 1개 딱 정리: 9,900원 (정가 14,900원)</li>
+        <li>· 향후 10년 흐름표: 24,900원 (정가 29,000원)</li>
+        <li>· 두 사람 궁합: 29,000원 (정가 39,000원 · 두 분 모두 시각 확인 필수)</li>
+        <li>· 평생 종합 풀이서: 89,000원 (월 8명 대기)</li>
+      </ul>
+      <p class="done-small first">* 주 5명 한정 · 입금 후 2~3시간 내 발송(09~21시) · 1회 완결본</p>
+      <p class="done-small">* 결과지 샘플 미리보기: <a href="https://suoaiedu-commits.github.io/dusujae/r/?id=8Go2Y2mVLEEcBltzZZV7VEDZ" target="_blank" rel="noopener">https://suoaiedu-commits.github.io/dusujae/r/?id=8Go2Y2mVLEEcBltzZZV7VEDZ</a></p>
+      <p class="done-small">* 문의: <a href="https://open.kakao.com/me/dusujae" target="_blank" rel="noopener">https://open.kakao.com/me/dusujae</a></p>
+    </section>
+  </main>
+
+  <footer class="foot">두수재(斗數齋) · 자미두수 정밀 상담</footer>
+</div>
+
+<iframe name="dusujae_sink" id="dusujae_sink" title="제출 전송" hidden aria-hidden="true" tabindex="-1"></iframe>
+
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('applyForm');
+  var sink = document.getElementById('dusujae_sink');
+  var view = document.getElementById('formView');
+  var doneView = document.getElementById('doneView');
+  var btn = document.getElementById('submitBtn');
+  var btnLabel = btn.querySelector('.btn-label');
+  var summary = document.getElementById('formSummary');
+  var submitting = false;
+  var finished = false;
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function qOf(el) { return el && el.closest ? el.closest('.q') : null; }
+
+  function setError(q, msg) {
+    q.classList.add('has-error');
+    var err = q.querySelector('.q-err');
+    if (err) err.textContent = msg;
+    var inputs = q.querySelectorAll('.txt');
+    for (var i = 0; i < inputs.length; i++) inputs[i].setAttribute('aria-invalid', 'true');
+  }
+  function clearError(q) {
+    if (!q) return;
+    q.classList.remove('has-error');
+    var err = q.querySelector('.q-err');
+    if (err) err.textContent = '';
+    var inputs = q.querySelectorAll('.txt');
+    for (var i = 0; i < inputs.length; i++) inputs[i].removeAttribute('aria-invalid');
+  }
+  function syncOptionStyle(q) {
+    var opts = q.querySelectorAll('.opt');
+    for (var i = 0; i < opts.length; i++) {
+      var inp = opts[i].querySelector('input');
+      opts[i].classList.toggle('is-checked', !!(inp && inp.checked));
+    }
+  }
+  function refreshSummary() {
+    if (!summary.classList.contains('is-on')) return;
+    if (!form.querySelector('.q.has-error')) {
+      summary.textContent = '';
+      summary.classList.remove('is-on');
+    }
+  }
+
+  form.addEventListener('change', function (e) {
+    var t = e.target;
+    var q = qOf(t);
+    if (!q) return;
+    if (t.type === 'radio' || t.type === 'checkbox') syncOptionStyle(q);
+    clearError(q);
+    refreshSummary();
+  });
+  form.addEventListener('input', function (e) {
+    var q = qOf(e.target);
+    if (!q) return;
+    clearError(q);
+    refreshSummary();
+  });
+
+  function validate() {
+    var qs = form.querySelectorAll('.q');
+    var bad = [];
+    for (var i = 0; i < qs.length; i++) {
+      var q = qs[i];
+      if (q.getAttribute('data-required') !== '1') { clearError(q); continue; }
+      var type = q.getAttribute('data-type');
+      var msg = '';
+      if (type === 'text' || type === 'para') {
+        var field = q.querySelector('.txt');
+        var v = field ? field.value.replace(/^\s+|\s+$/g, '') : '';
+        if (!v) msg = '꼭 적어 주세요.';
+        else if (q.getAttribute('data-kind') === 'email' && !EMAIL_RE.test(v)) msg = '이메일 주소 형식을 확인해 주세요.';
+      } else if (type === 'radio') {
+        if (!q.querySelector('input[type="radio"]:checked')) msg = '한 가지를 골라 주세요.';
+      } else if (type === 'check') {
+        if (!q.querySelector('input[type="checkbox"]:checked')) msg = '동의해 주세요.';
+      }
+      if (msg) { setError(q, msg); bad.push(q); } else { clearError(q); }
+    }
+    return bad;
+  }
+
+  function showDone() {
+    if (finished) return;
+    finished = true;
+    submitting = false;
+    view.hidden = true;
+    doneView.hidden = false;
+    document.title = '두수재 · 신청 완료';
+    try { window.scrollTo(0, 0); } catch (e) {}
+    try { doneView.focus({ preventScroll: true }); } catch (e2) {}
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (submitting || finished) return;
+    var bad = validate();
+    if (bad.length) {
+      summary.textContent = '필수 항목 ' + bad.length + '곳을 확인해 주세요.';
+      summary.classList.add('is-on');
+      var first = bad[0];
+      try { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) { first.scrollIntoView(); }
+      var f = first.querySelector('.txt, input[type="radio"], input[type="checkbox"]');
+      if (f) { try { f.focus({ preventScroll: true }); } catch (err2) {} }
+      return;
+    }
+    summary.textContent = '';
+    summary.classList.remove('is-on');
+
+    var texts = form.querySelectorAll('.txt');
+    for (var i = 0; i < texts.length; i++) {
+      texts[i].value = texts[i].value.replace(/^\s+|\s+$/g, '');
+      var q = qOf(texts[i]);
+      if (q && q.getAttribute('data-required') !== '1' && !texts[i].value) texts[i].disabled = true;
+    }
+
+    submitting = true;
+    btn.disabled = true;
+    btn.classList.add('is-sending');
+    btnLabel.textContent = '보내는 중…';
+
+    form.setAttribute('target', 'dusujae_sink');
+    var onLoad = function () { sink.removeEventListener('load', onLoad); showDone(); };
+    sink.addEventListener('load', onLoad);
+    window.setTimeout(function () {
+      if (submitting) { sink.removeEventListener('load', onLoad); showDone(); }
+    }, 5000);
+
+    HTMLFormElement.prototype.submit.call(form);
+  });
+})();
+</script>
+</body>
+</html>
