@@ -45,12 +45,13 @@ a:hover{text-decoration-color:var(--seal)}
 .lede{margin:0;color:var(--ink);font-size:15.5px;line-height:1.7}
 .flow{margin:4px 0 0;color:var(--ink-2);font-size:14px;line-height:1.65}
 .note{margin:9px 0 0;color:var(--ink-2);font-size:13.5px;line-height:1.6}
-.info-box{margin:14px 0 0;padding:13px 14px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px}
-.contact{margin:0 0 10px;font-size:13.5px;line-height:1.55;color:var(--ink-2);overflow-wrap:anywhere}
-.sample{display:block;text-decoration:none;border-top:1px dashed var(--line);padding-top:10px}
-.sample-label{display:block;font-family:var(--serif);font-weight:600;font-size:14.5px;line-height:1.5;color:var(--seal);letter-spacing:-.01em}
-.sample-url{display:block;margin-top:2px;font-size:12px;line-height:1.5;color:var(--ink-3);overflow-wrap:anywhere}
-.sample:hover .sample-label{text-decoration:underline;text-underline-offset:3px}
+.info-box{margin:14px 0 0;padding:12px 12px 11px;background:var(--card);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;gap:8px}
+.btn-link{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:11px 14px;border:1px solid rgba(140,45,37,.5);border-radius:8px;background:#FBF3EC;color:var(--seal);font-family:var(--serif);font-size:15.5px;font-weight:700;line-height:1.35;letter-spacing:-.01em;text-align:center;text-decoration:none;transition:background .15s,border-color .15s}
+.btn-link:hover{background:#F6E6DC;border-color:var(--seal)}
+.btn-link:active{transform:translateY(1px)}
+.btn-link.sub{border-color:#C9BBA4;background:var(--field);color:var(--ink-2);font-weight:600}
+.btn-link.sub:hover{border-color:var(--seal);color:var(--seal)}
+.sample-hint{margin:-2px 0 0;color:var(--ink-3);font-size:12.5px;line-height:1.5;text-align:center}
 
 .hair{height:1px;background:linear-gradient(90deg,rgba(216,206,188,0),var(--line) 10%,var(--line) 90%,rgba(216,206,188,0));margin:22px 0 16px}
 
@@ -108,6 +109,7 @@ textarea.txt{min-height:118px;padding:12px 14px;line-height:1.65;resize:vertical
 .done-products li{font-size:14.5px;line-height:1.6;color:var(--ink)}
 .done-small{margin:10px 0 0;color:var(--ink-2);font-size:13px;line-height:1.65;overflow-wrap:anywhere;text-align:left}
 .done-small.first{margin-top:14px}
+.done-actions{display:flex;flex-direction:column;gap:8px;margin:16px 0 0;text-align:left}
 
 .foot{margin-top:24px;text-align:center;color:var(--ink-3);font-size:12px;letter-spacing:.02em}
 
@@ -133,11 +135,9 @@ textarea.txt{min-height:118px;padding:12px 14px;line-height:1.65;resize:vertical
       <p class="flow">신청 → 시각 확인 → 입금 → 고르신 곳(카톡·이메일)으로 발송 (09~21시 · 2~3시간 이내)</p>
       <p class="note">태어난 시각 확인이 안 되면 입금을 받지 않습니다.</p>
       <div class="info-box">
-        <p class="contact">문의: <a href="https://open.kakao.com/me/dusujae" target="_blank" rel="noopener">https://open.kakao.com/me/dusujae</a></p>
-        <a class="sample" href="https://suoaiedu-commits.github.io/dusujae/r/?id=8Go2Y2mVLEEcBltzZZV7VEDZ" target="_blank" rel="noopener">
-          <span class="sample-label">▼ 샘플 결과지 미리보기 (누르면 바로 열림 · 가상 명반)</span>
-          <span class="sample-url">https://suoaiedu-commits.github.io/dusujae/r/?id=8Go2Y2mVLEEcBltzZZV7VEDZ</span>
-        </a>
+        <a class="btn-link" href="https://suoaiedu-commits.github.io/dusujae/r/?id=8Go2Y2mVLEEcBltzZZV7VEDZ" target="_blank" rel="noopener">샘플 결과지 미리보기 →</a>
+        <p class="sample-hint">누르면 바로 열림 · 가상 명반</p>
+        <a class="btn-link sub" href="https://open.kakao.com/me/dusujae" target="_blank" rel="noopener">오픈카톡 문의하기 →</a>
       </div>
     </section>
 
@@ -474,8 +474,10 @@ textarea.txt{min-height:118px;padding:12px 14px;line-height:1.65;resize:vertical
         <li>· 평생 종합 풀이서: 89,000원 (월 8명 대기)</li>
       </ul>
       <p class="done-small first">* 주 5명 한정 · 입금 후 2~3시간 내 발송(09~21시) · 1회 완결본</p>
-      <p class="done-small">* 결과지 샘플 미리보기: <a href="https://suoaiedu-commits.github.io/dusujae/r/?id=8Go2Y2mVLEEcBltzZZV7VEDZ" target="_blank" rel="noopener">https://suoaiedu-commits.github.io/dusujae/r/?id=8Go2Y2mVLEEcBltzZZV7VEDZ</a></p>
-      <p class="done-small">* 문의: <a href="https://open.kakao.com/me/dusujae" target="_blank" rel="noopener">https://open.kakao.com/me/dusujae</a></p>
+      <div class="done-actions">
+        <a class="btn-link" href="https://suoaiedu-commits.github.io/dusujae/r/?id=8Go2Y2mVLEEcBltzZZV7VEDZ" target="_blank" rel="noopener">샘플 결과지 미리보기 →</a>
+        <a class="btn-link sub" href="https://open.kakao.com/me/dusujae" target="_blank" rel="noopener">오픈카톡 문의하기 →</a>
+      </div>
     </section>
   </main>
 
